@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-t="meta.titulo">Talleres Remm · Taller mecánico en Badalona</title>
+  <meta name="description" data-t-attr="content:meta.descripcion" content="Taller mecánico en Badalona. Mantenimiento, frenos, diagnosis, neumáticos y pre-ITV. Abierto también los sábados por la mañana. Pide cita o llama al 933 99 55 04.">
+  <!-- DEMO: quitar esta línea al publicar (ver PENDIENTE.md) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#E6EBEE">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Modo claro/oscuro antes de pintar: sin parpadeo -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = "claro";
+      try { var s = localStorage.getItem("remm-tema"); if (s === "oscuro" || s === "claro") t = s; } catch (e) {}
+      d.setAttribute("data-theme", t);
+      d.className += " js";
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2?v=20261216" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261216" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261216">
+
+  <script defer src="lib/gsap.min.js?v=20261216"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261216"></script>
+  <script defer src="lib/manifest.js?v=20261216"></script>
+  <script defer src="lib/textos.js?v=20261216"></script>
+  <script defer src="lib/onnex.js?v=20261216"></script>
+  <script defer src="main.js?v=20261216"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido" data-t="nav.salto">Saltar al contenido</a>
+
+  <!-- Letras de REMM: contornos de Cormorant Garamond 700 (tools/remm-svg.py) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <path id="remm-l0" d="M522 658Q507 658 473.5 620.5Q440 583 393 512Q349 446 295 356Q284 357 272 357H244Q229 357 217 356V577Q217 606 222 621Q227 636 242 641Q257 646 288 646Q290 646 290 652Q290 658 288 658Q262 658 230 657Q198 656 160 656Q124 656 91.5 657Q59 658 33 658Q30 658 30 652Q30 646 33 646Q64 646 79 641Q94 636 99.5 621Q105 606 105 577V114Q105 85 100 70.5Q95 56 80 50.5Q65 45 34 45Q32 45 32 39Q32 33 34 33Q60 33 92 34.5Q124 36 160 36Q193 36 232.5 33Q272 30 307 30Q399 30 448.5 63.5Q498 97 498 157Q498 216 465 261Q435 304 388 328Q462 439 516 508Q572 581 616 613.5Q660 646 700 646Q702 646 702 652Q702 658 700 658ZM384 195Q384 136 372 105Q360 74 339 62.5Q318 51 291 51Q251 51 234 66Q217 81 217 116V328Q231 330 247 331Q263 332 275 332Q334 332 359 299.5Q384 267 384 195Z"/>
+      <path id="remm-l1" d="M1193 658H751Q748 658 748 652Q748 646 751 646Q782 646 797 641Q812 636 817 621Q822 606 822 577V114Q822 85 817 70.5Q812 56 797 50.5Q782 45 751 45Q748 45 748 39Q748 33 751 33H1175Q1185 33 1185 42L1187 175Q1187 177 1182 178Q1177 179 1175 176Q1159 117 1121 89.5Q1083 62 1021 62H991Q971 62 958 67.5Q945 73 939 85Q933 97 933 115V319H1016Q1075 319 1105.5 298.5Q1136 278 1136 243Q1136 240 1141.5 240Q1147 240 1147 243Q1147 276 1146.5 294.5Q1146 313 1146 333Q1146 358 1147.5 382Q1149 406 1149 435Q1149 437 1143 437Q1137 437 1137 435Q1137 394 1106 370.5Q1075 347 1015 347H933V573Q933 592 938 605Q943 618 953 624Q963 630 979 630H1012Q1090 630 1137 598Q1184 566 1206 499Q1207 496 1212.5 497.5Q1218 499 1218 501Q1214 530 1211 569.5Q1208 609 1208 643Q1208 658 1193 658Z"/>
+      <path id="remm-l2" d="M1351 531 1360 117 1359 116Q1321 45 1268 45Q1265 45 1265 39Q1265 33 1268 33Q1289 33 1312 34Q1335 35 1351 35Q1377 35 1396.5 34Q1416 33 1427 33Q1441 33 1448.5 43Q1456 53 1473 85L1691 494L1881 58Q1887 44 1893.5 38.5Q1900 33 1911 33Q1921 33 1932 34Q1943 35 1958 35Q1990 35 2012.5 34Q2035 33 2057 33Q2060 33 2060 39Q2060 45 2057 45Q2011 45 1989.5 64Q1968 83 1970 123L1994 577Q1996 606 2001.5 621Q2007 636 2022 641Q2037 646 2067 646Q2069 646 2069 652Q2069 658 2067 658Q2041 658 2008 657Q1975 656 1939 656Q1902 656 1870 657Q1838 658 1812 658Q1809 658 1809 652Q1809 646 1812 646Q1859 646 1872.5 633Q1886 620 1883 577L1862 168L1656 651Q1655 655 1648.5 655Q1642 655 1640 651L1387 170L1379 531Q1378 584 1400.5 615Q1423 646 1464 646Q1467 646 1467 652Q1467 658 1464 658Q1442 658 1419 657Q1396 656 1367 656Q1335 656 1309 657Q1283 658 1261 658Q1258 658 1258 652Q1258 646 1261 646Q1302 646 1326 615Q1350 584 1351 531Z"/>
+      <path id="remm-l3" d="M2186 531 2195 117 2194 116Q2156 45 2103 45Q2100 45 2100 39Q2100 33 2103 33Q2124 33 2147 34Q2170 35 2186 35Q2212 35 2231.5 34Q2251 33 2262 33Q2276 33 2283.5 43Q2291 53 2308 85L2526 494L2716 58Q2722 44 2728.5 38.5Q2735 33 2746 33Q2756 33 2767 34Q2778 35 2793 35Q2825 35 2847.5 34Q2870 33 2892 33Q2895 33 2895 39Q2895 45 2892 45Q2846 45 2824.5 64Q2803 83 2805 123L2829 577Q2831 606 2836.5 621Q2842 636 2857 641Q2872 646 2902 646Q2904 646 2904 652Q2904 658 2902 658Q2876 658 2843 657Q2810 656 2774 656Q2737 656 2705 657Q2673 658 2647 658Q2644 658 2644 652Q2644 646 2647 646Q2694 646 2707.5 633Q2721 620 2718 577L2697 168L2491 651Q2490 655 2483.5 655Q2477 655 2475 651L2222 170L2214 531Q2213 584 2235.5 615Q2258 646 2299 646Q2302 646 2302 652Q2302 658 2299 658Q2277 658 2254 657Q2231 656 2202 656Q2170 656 2144 657Q2118 658 2096 658Q2093 658 2093 652Q2093 646 2096 646Q2137 646 2161 615Q2185 584 2186 531Z"/>
+    </defs>
+  </svg>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera" data-cabecera>
+    <div class="cabecera__fila">
+      <a class="logo" href="#inicio" aria-label="Talleres Remm, inicio" data-t-attr="aria-label:nav.logo" data-logo>
+        <svg class="logo__svg" viewBox="0 0 2934 688" aria-hidden="true" focusable="false">
+          <g class="logo__canto">
+            <use href="#remm-l0" transform="translate(9 16)"/><use href="#remm-l1" transform="translate(9 16)"/><use href="#remm-l2" transform="translate(9 16)"/><use href="#remm-l3" transform="translate(9 16)"/>
+            <use href="#remm-l0" transform="translate(5 9)"/><use href="#remm-l1" transform="translate(5 9)"/><use href="#remm-l2" transform="translate(5 9)"/><use href="#remm-l3" transform="translate(5 9)"/>
+          </g>
+          <g class="logo__cara">
+            <use href="#remm-l0"/><use href="#remm-l1"/><use href="#remm-l2"/><use href="#remm-l3"/>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Principal" data-t-attr="aria-label:nav.etiqueta" data-menu>
+        <ul class="menu__lista">
+          <li><a href="#servicios" data-t="nav.servicios">Servicios</a></li>
+          <li><a href="#taller" data-t="nav.taller">El taller</a></li>
+          <li><a href="#opiniones" data-t="nav.opiniones">Opiniones</a></li>
+          <li><a href="#contacto" data-t="nav.contacto">Contacto</a></li>
+        </ul>
+        <div class="menu__movil">
+          <a class="menu__tel cifras" href="tel:+34933995504">933 99 55 04</a>
+          <a class="btn btn--principal" href="#cita" data-t="nav.cita">Pedir cita</a>
+        </div>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <a class="cabecera__tel cifras" href="tel:+34933995504"><span class="sr-only" data-t="nav.llamarA">Llamar al</span> 933 99 55 04</a>
+
+        <button class="interruptor" type="button" aria-pressed="false" data-interruptor>
+          <span class="interruptor__placa" aria-hidden="true">
+            <span class="interruptor__tornillo"></span>
+            <span class="interruptor__ranura"><span class="interruptor__palanca"></span></span>
+            <span class="interruptor__tornillo"></span>
+            <span class="interruptor__piloto"></span>
+          </span>
+          <span class="sr-only" data-t="nav.modoOscuro">Modo oscuro</span>
+        </button>
+
+        <a class="btn btn--principal btn--iman cabecera__cita" href="#cita" data-t="nav.cita">Pedir cita</a>
+
+        <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" data-hamburguesa>
+          <span class="hamburguesa__lineas" aria-hidden="true"><span></span><span></span></span>
+          <span class="sr-only" data-hamburguesa-texto data-t="nav.abrirMenu">Abrir menú</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero persiana" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__luz" aria-hidden="true"></div>
+      <h1 class="sr-only" id="hero-titulo" data-t="hero.h1">Talleres Remm, taller mecánico en Badalona</h1>
+
+      <div class="remm-hueco" data-remm-hueco aria-hidden="true">
+        <div class="remm" data-remm>
+          <div class="remm__sombras">
+            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="0" focusable="false"><use href="#remm-l0"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="1" focusable="false"><use href="#remm-l1"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="2" focusable="false"><use href="#remm-l2"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="3" focusable="false"><use href="#remm-l3"/></svg>
+          </div>
+          <svg class="remm__letras" viewBox="0 0 2934 688" focusable="false" data-remm-svg>
+            <defs>
+              <linearGradient id="canto-0" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
+              <linearGradient id="canto-1" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
+              <linearGradient id="canto-2" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
+              <linearGradient id="canto-3" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
+              <linearGradient id="brillo-0" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
+              <linearGradient id="brillo-1" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
+              <linearGradient id="brillo-2" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
+              <linearGradient id="brillo-3" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
+              <radialGradient id="foco" data-foco gradientUnits="userSpaceOnUse" cx="1467" cy="-200" r="900"><stop offset="0" class="stop-foco"/><stop offset="1" class="stop-nada"/></radialGradient>
+            </defs>
+            <g class="remm__letra" data-letra="0">
+              <g class="remm__canto" fill="url(#canto-0)" stroke="url(#canto-0)"><use href="#remm-l0" style="--k:12"/><use href="#remm-l0" style="--k:11"/><use href="#remm-l0" style="--k:10"/><use href="#remm-l0" style="--k:9"/><use href="#remm-l0" style="--k:8"/><use href="#remm-l0" style="--k:7"/><use href="#remm-l0" style="--k:6"/><use href="#remm-l0" style="--k:5"/><use href="#remm-l0" style="--k:4"/><use href="#remm-l0" style="--k:3"/><use href="#remm-l0" style="--k:2"/><use href="#remm-l0" style="--k:1"/></g>
+              <use class="remm__cara" href="#remm-l0"/>
+              <use class="remm__brillo" href="#remm-l0" stroke="url(#brillo-0)"/>
+              <use class="remm__foco" href="#remm-l0"/>
+            </g>
+            <g class="remm__letra" data-letra="1">
+              <g class="remm__canto" fill="url(#canto-1)" stroke="url(#canto-1)"><use href="#remm-l1" style="--k:12"/><use href="#remm-l1" style="--k:11"/><use href="#remm-l1" style="--k:10"/><use href="#remm-l1" style="--k:9"/><use href="#remm-l1" style="--k:8"/><use href="#remm-l1" style="--k:7"/><use href="#remm-l1" style="--k:6"/><use href="#remm-l1" style="--k:5"/><use href="#remm-l1" style="--k:4"/><use href="#remm-l1" style="--k:3"/><use href="#remm-l1" style="--k:2"/><use href="#remm-l1" style="--k:1"/></g>
+              <use class="remm__cara" href="#remm-l1"/>
+              <use class="remm__brillo" href="#remm-l1" stroke="url(#brillo-1)"/>
+              <use class="remm__foco" href="#remm-l1"/>
+            </g>
+            <g class="remm__letra" data-letra="2">
+              <g class="remm__canto" fill="url(#canto-2)" stroke="url(#canto-2)"><use href="#remm-l2" style="--k:12"/><use href="#remm-l2" style="--k:11"/><use href="#remm-l2" style="--k:10"/><use href="#remm-l2" style="--k:9"/><use href="#remm-l2" style="--k:8"/><use href="#remm-l2" style="--k:7"/><use href="#remm-l2" style="--k:6"/><use href="#remm-l2" style="--k:5"/><use href="#remm-l2" style="--k:4"/><use href="#remm-l2" style="--k:3"/><use href="#remm-l2" style="--k:2"/><use href="#remm-l2" style="--k:1"/></g>
+              <use class="remm__cara" href="#remm-l2"/>
+              <use class="remm__brillo" href="#remm-l2" stroke="url(#brillo-2)"/>
+              <use class="remm__foco" href="#remm-l2"/>
+            </g>
+            <g class="remm__letra" data-letra="3">
+              <g class="remm__canto" fill="url(#canto-3)" stroke="url(#canto-3)"><use href="#remm-l3" style="--k:12"/><use href="#remm-l3" style="--k:11"/><use href="#remm-l3" style="--k:10"/><use href="#remm-l3" style="--k:9"/><use href="#remm-l3" style="--k:8"/><use href="#remm-l3" style="--k:7"/><use href="#remm-l3" style="--k:6"/><use href="#remm-l3" style="--k:5"/><use href="#remm-l3" style="--k:4"/><use href="#remm-l3" style="--k:3"/><use href="#remm-l3" style="--k:2"/><use href="#remm-l3" style="--k:1"/></g>
+              <use class="remm__cara" href="#remm-l3"/>
+              <use class="remm__brillo" href="#remm-l3" stroke="url(#brillo-3)"/>
+              <use class="remm__foco" href="#remm-l3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__cuerpo">
+        <div class="hero__texto" data-entra>
+          <p class="hero__frase titulo" data-t="hero.frase">Tu coche, en buenas manos</p>
+          <p class="hero__apoyo" data-t="hero.apoyo">Taller mecánico en Badalona. Abierto también los sábados por la mañana.</p>
+          <div class="hero__botones">
+            <a class="btn btn--principal btn--grande btn--iman" href="#cita" data-t="hero.cita">Pedir cita</a>
+            <a class="btn btn--secundario btn--grande" href="tel:+34933995504"><span data-t="hero.llamar">Llamar</span> <span class="cifras btn__tel">933 99 55 04</span></a>
+          </div>
+        </div>
+        <aside class="hero__estado" data-entra aria-label="Horario" data-t-attr="aria-label:hero.horarioEtiqueta">
+          <p class="estado" data-estado hidden><span class="estado__punto" aria-hidden="true"></span><span data-estado-texto></span></p>
+          <p class="hero__horario cifras">
+            <span data-t="hero.horario1">Lunes a viernes 9:00–14:00 y 15:00–19:30</span><br>
+            <span data-t="hero.horario2">Sábado 10:00–14:00 · Domingo cerrado</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+      <figure class="ventana ventana--elevador">
+        <a class="ventana__marco foto-revela" href="assets/img/remm-elevador-1376.webp" data-ver data-ver-alto="768" data-ver-ancho="1376">
+          <picture>
+            <source type="image/avif" srcset="assets/img/remm-elevador-640.avif 640w, assets/img/remm-elevador-1024.avif 1024w, assets/img/remm-elevador-1376.avif 1376w" sizes="(min-width: 1440px) 1376px, 96vw">
+            <img src="assets/img/remm-elevador-1024.webp" srcset="assets/img/remm-elevador-640.webp 640w, assets/img/remm-elevador-1024.webp 1024w, assets/img/remm-elevador-1376.webp 1376w" sizes="(min-width: 1440px) 1376px, 96vw" width="1376" height="768" alt="Coche en un elevador de taller" data-t-attr="alt:servicios.altElevador" loading="lazy" decoding="async">
+          </picture>
+          <span class="sr-only" data-t="comun.verGrande">Ver la imagen más grande</span>
+        </a>
+        <div class="ventana__texto">
+          <h2 class="titulo titulo--foto" id="servicios-titulo" data-lineas data-t="servicios.titulo">Lo que hacemos por tu coche</h2>
+          <p data-t="servicios.intro">Del cambio de aceite a ese ruido que no sabes explicar. Te decimos qué tiene y decides tú.</p>
+        </div>
+        <figcaption class="ventana__nota" data-t="comun.ilustrativa">Imagen ilustrativa</figcaption>
+      </figure>
+
+      <ol class="lista-servicios" data-servicios>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-1"><span data-t="servicios.s1">Mantenimiento</span></button></h3>
+          <div class="servicio__detalle" id="srv-1">
+            <p data-t="servicios.s1t">Aceite, filtros, líquidos y lo que toque según los kilómetros. Para que el coche no te dé sustos.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-mantenimiento-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-mantenimiento-640.avif 640w, assets/img/remm-mantenimiento-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
+              <img src="assets/img/remm-mantenimiento-640.webp" srcset="assets/img/remm-mantenimiento-640.webp 640w, assets/img/remm-mantenimiento-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Aceite cayendo en el motor de un coche" data-t-attr="alt:servicios.altMantenimiento" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-2"><span data-t="servicios.s2">Frenos</span></button></h3>
+          <div class="servicio__detalle" id="srv-2">
+            <p data-t="servicios.s2t">Pastillas, discos y líquido de frenos. Si notas un ruido al frenar o el pedal raro, tráelo cuanto antes.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-frenos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-frenos-480.avif 480w, assets/img/remm-frenos-928.avif 928w" sizes="(min-width: 960px) 300px, 70vw">
+              <img src="assets/img/remm-frenos-480.webp" srcset="assets/img/remm-frenos-480.webp 480w, assets/img/remm-frenos-928.webp 928w" sizes="(min-width: 960px) 300px, 70vw" width="928" height="1152" alt="Disco y pinza de freno de un coche" data-t-attr="alt:servicios.altFrenos" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-3"><span data-t="servicios.s3">Diagnosis</span></button></h3>
+          <div class="servicio__detalle" id="srv-3">
+            <p data-t="servicios.s3t">¿Se ha encendido un testigo? Conectamos el coche, buscamos el origen y te lo explicamos.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto servicio__media--ancha" href="assets/img/remm-motor-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-motor-640.avif 640w, assets/img/remm-motor-1248.avif 1248w" sizes="(min-width: 960px) 400px, 80vw">
+              <img src="assets/img/remm-motor-640.webp" srcset="assets/img/remm-motor-640.webp 640w, assets/img/remm-motor-1248.webp 1248w" sizes="(min-width: 960px) 400px, 80vw" width="1248" height="832" alt="Manos con una llave trabajando en el motor de un coche" data-t-attr="alt:servicios.altMotor" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-4"><span data-t="servicios.s4">Neumáticos</span></button></h3>
+          <div class="servicio__detalle" id="srv-4">
+            <p data-t="servicios.s4t">Miramos el desgaste y la presión, y cambiamos las ruedas cuando hace falta.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-neumaticos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-neumaticos-480.avif 480w, assets/img/remm-neumaticos-928.avif 928w" sizes="(min-width: 960px) 300px, 70vw">
+              <img src="assets/img/remm-neumaticos-480.webp" srcset="assets/img/remm-neumaticos-480.webp 480w, assets/img/remm-neumaticos-928.webp 928w" sizes="(min-width: 960px) 300px, 70vw" width="928" height="1152" alt="Rueda de coche con su neumático" data-t-attr="alt:servicios.altNeumaticos" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-5"><span data-t="servicios.s5">Suspensión</span></button></h3>
+          <div class="servicio__detalle" id="srv-5">
+            <p data-t="servicios.s5t">Amortiguadores, rótulas y silentblocks. Si el coche bota, se va de lado o suena en los baches.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-suspension-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-suspension-640.avif 640w, assets/img/remm-suspension-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
+              <img src="assets/img/remm-suspension-640.webp" srcset="assets/img/remm-suspension-640.webp 640w, assets/img/remm-suspension-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Amortiguador con muelle de suspensión" data-t-attr="alt:servicios.altSuspension" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-6"><span data-t="servicios.s6">Aire acondicionado</span></button></h3>
+          <div class="servicio__detalle" id="srv-6">
+            <p data-t="servicios.s6t">Si no enfría como antes, lo revisamos y lo dejamos a punto antes del calor.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-aire-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-aire-640.avif 640w, assets/img/remm-aire-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
+              <img src="assets/img/remm-aire-640.webp" srcset="assets/img/remm-aire-640.webp 640w, assets/img/remm-aire-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Rejilla de ventilación de un coche" data-t-attr="alt:servicios.altAire" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-7"><span data-t="servicios.s7">Pre-ITV</span></button></h3>
+          <div class="servicio__detalle" id="srv-7">
+            <p data-t="servicios.s7t">Repasamos el coche antes de la inspección, para que no te lleves sorpresas el día de la ITV.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-pre-itv-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 62%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-pre-itv-640.avif 640w, assets/img/remm-pre-itv-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
+              <img src="assets/img/remm-pre-itv-640.webp" srcset="assets/img/remm-pre-itv-640.webp 640w, assets/img/remm-pre-itv-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Faro de un coche encendido frente a un panel de comprobación" data-t-attr="alt:servicios.altPreItv" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+        <li class="servicio" data-servicio>
+          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-8"><span data-t="servicios.s8">Revisión antes de comprar un coche</span></button></h3>
+          <div class="servicio__detalle" id="srv-8">
+            <p data-t="servicios.s8t">¿Vas a comprar un coche de segunda mano? Tráelo antes de cerrar el trato y te contamos cómo lo vemos.</p>
+          </div>
+          <a class="servicio__media servicio__media--foto" href="assets/img/remm-revision-compra-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 40%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/remm-revision-compra-640.avif 640w, assets/img/remm-revision-compra-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
+              <img src="assets/img/remm-revision-compra-640.webp" srcset="assets/img/remm-revision-compra-640.webp 640w, assets/img/remm-revision-compra-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Mano revisando con una linterna la carrocería de un coche" data-t-attr="alt:servicios.altRevisionCompra" loading="lazy" decoding="async">
+            </picture>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ CÓMO TRABAJAMOS ============ -->
+    <section class="pasos persiana" id="como-trabajamos" aria-labelledby="pasos-titulo">
+      <h2 class="titulo" id="pasos-titulo" data-lineas data-t="pasos.titulo">Cómo trabajamos</h2>
+      <ol class="pasos__lista">
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">1</span>
+          <h3 class="paso__titulo" data-t="pasos.p1">Nos cuentas qué pasa</h3>
+          <p data-t="pasos.p1t">Por teléfono o en el taller. Qué notas, desde cuándo y en qué momento. Cualquier detalle ayuda.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">2</span>
+          <h3 class="paso__titulo" data-t="pasos.p2">Revisamos el coche</h3>
+          <p data-t="pasos.p2t">Lo miramos con calma y buscamos el origen del problema, no solo el síntoma.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">3</span>
+          <h3 class="paso__titulo" data-t="pasos.p3">Te explicamos qué tiene y decides</h3>
+          <p data-t="pasos.p3t">Te contamos lo que hemos visto, con palabras claras. Lo que se hace, lo decides tú.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PEDIR CITA ============ -->
+    <section class="cita" id="cita" aria-labelledby="cita-titulo" data-tras-persiana>
+      <div class="cita__fondo foto-revela" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="assets/img/remm-soldadura-768.avif 768w, assets/img/remm-soldadura-1376.avif 1376w" sizes="100vw">
+          <img src="assets/img/remm-soldadura-1376.webp" srcset="assets/img/remm-soldadura-768.webp 768w, assets/img/remm-soldadura-1376.webp 1376w" sizes="100vw" width="1376" height="768" alt="" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="cita__rejilla">
+        <div class="cita__intro">
+          <h2 class="titulo titulo--foto" id="cita-titulo" data-lineas data-t="cita.titulo">Pide cita</h2>
+          <p data-t="cita.intro">Cuatro preguntas y listo. Te llamamos para confirmar el día y la hora.</p>
+          <p class="cita__llamar"><span data-t="cita.prefieres">¿Prefieres hablar?</span> <a class="cifras" href="tel:+34933995504">933 99 55 04</a></p>
+          <p class="cita__nota" data-t="comun.ilustrativa">Imagen ilustrativa</p>
+        </div>
+
+        <div class="formulario" data-formulario>
+          <noscript><p class="formulario__aviso-js" data-t="cita.sinJs">Para pedir cita por la web necesitas JavaScript. También puedes llamarnos al 933 99 55 04.</p></noscript>
+
+          <div class="progreso" data-progreso hidden>
+            <p class="progreso__texto" aria-live="polite" data-progreso-texto>Paso 1 de 4</p>
+            <div class="progreso__barra" aria-hidden="true"><span data-progreso-barra></span></div>
+          </div>
+
+          <form class="form" novalidate data-form aria-labelledby="cita-titulo">
+            <div class="form__visor" data-visor>
+
+              <!-- Paso 1 -->
+              <fieldset class="form__paso" data-paso="1">
+                <legend class="form__pregunta" tabindex="-1" data-t="cita.q1">¿Qué necesita tu coche?</legend>
+                <p class="form__grupo-titulo" id="g-servicio" data-t="cita.q1a">Un servicio</p>
+                <div class="chips" role="group" aria-labelledby="g-servicio">
+                  <label class="chip"><input type="radio" name="motivo" value="mantenimiento"><span data-t="cita.o.mantenimiento">Mantenimiento</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="neumaticos"><span data-t="cita.o.neumaticos">Neumáticos</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="pre-itv"><span data-t="cita.o.preitv">Pre-ITV</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="aire-acondicionado"><span data-t="cita.o.aire">Aire acondicionado</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="revision-compra"><span data-t="cita.o.compra">Revisión antes de comprar</span></label>
+                </div>
+                <p class="form__grupo-titulo" id="g-sintoma" data-t="cita.q1b">Algo no va bien</p>
+                <div class="chips" role="group" aria-labelledby="g-sintoma">
+                  <label class="chip"><input type="radio" name="motivo" value="ruido"><span data-t="cita.o.ruido">Hace un ruido</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="testigo"><span data-t="cita.o.testigo">Testigo encendido</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="frenos"><span data-t="cita.o.frenos">Frenos</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="no-arranca"><span data-t="cita.o.noArranca">No arranca</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="vibracion"><span data-t="cita.o.vibracion">Vibra</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="pierde-liquido"><span data-t="cita.o.liquido">Pierde líquido</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="otro"><span data-t="cita.o.otro">Otra cosa</span></label>
+                </div>
+                <p class="form__error" id="err-motivo" data-error="motivo" hidden></p>
+              </fieldset>
+
+              <!-- Paso 2 -->
+              <fieldset class="form__paso" data-paso="2">
+                <legend class="form__pregunta" tabindex="-1" data-t="cita.q2">Cuéntanos un poco más</legend>
+                <div class="campo">
+                  <label class="campo__etiqueta" for="f-detalle"><span data-t="cita.detalle">¿Qué notas?</span> <span class="campo__opcional" data-t="cita.opcional">(opcional)</span></label>
+                  <textarea class="campo__control" id="f-detalle" name="detalle" rows="3" maxlength="600" placeholder="Por ejemplo: suena al frenar desde hace una semana." data-t-attr="placeholder:cita.detallePh"></textarea>
+                </div>
+                <p class="form__grupo-titulo" id="g-alarma" data-t="cita.alarmaPregunta">¿Pasa alguna de estas cosas?</p>
+                <div class="chips chips--lista" role="group" aria-labelledby="g-alarma">
+                  <label class="chip"><input type="checkbox" name="alarma" value="frenos-fallan"><span data-t="cita.a.frenos">Los frenos fallan o el pedal se hunde</span></label>
+                  <label class="chip"><input type="checkbox" name="alarma" value="testigo-rojo"><span data-t="cita.a.rojo">Hay un testigo rojo encendido</span></label>
+                  <label class="chip"><input type="checkbox" name="alarma" value="humo"><span data-t="cita.a.humo">Sale humo</span></label>
+                  <label class="chip"><input type="checkbox" name="alarma" value="sobrecalentamiento"><span data-t="cita.a.calor">El motor se calienta demasiado</span></label>
+                </div>
+                <div class="alarma" data-alarma role="alert" hidden>
+                  <p class="alarma__texto" data-t="cita.alarma">No sigas conduciendo. Llámanos y te decimos qué hacer.</p>
+                  <a class="btn btn--aviso" href="tel:+34933995504"><span data-t="cita.llamarAhora">Llamar ahora</span> <span class="cifras">933 99 55 04</span></a>
+                </div>
+                <p class="form__grupo-titulo" id="g-conducir" data-t="cita.conducir">¿Puedes traerlo conduciendo?</p>
+                <div class="chips" role="radiogroup" aria-labelledby="g-conducir">
+                  <label class="chip"><input type="radio" name="conducir" value="si"><span data-t="cita.si">Sí</span></label>
+                  <label class="chip"><input type="radio" name="conducir" value="no"><span data-t="cita.no">No</span></label>
+                  <label class="chip"><input type="radio" name="conducir" value="no-se"><span data-t="cita.noSe">No lo sé</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Paso 3 -->
+              <fieldset class="form__paso" data-paso="3">
+                <legend class="form__pregunta" tabindex="-1" data-t="cita.q3">¿Cuándo te va bien?</legend>
+                <p class="form__grupo-titulo" id="g-dia" data-t="cita.dia">Día</p>
+                <div class="dias" role="radiogroup" aria-labelledby="g-dia" data-dias>
+                  <div class="campo campo--sinjs">
+                    <label class="campo__etiqueta" for="f-fecha" data-t="cita.fecha">Fecha</label>
+                    <input class="campo__control" type="date" id="f-fecha" name="fecha">
+                  </div>
+                </div>
+                <p class="form__error" id="err-dia" data-error="dia" hidden></p>
+                <p class="form__grupo-titulo" id="g-franja" data-t="cita.franja">¿Mañana o tarde?</p>
+                <div class="chips" role="radiogroup" aria-labelledby="g-franja" data-franjas>
+                  <label class="chip chip--franja"><input type="radio" name="franja" value="manana"><span><span data-t="cita.manana">Mañana</span> <span class="chip__sub cifras" data-franja-horas="manana">9:00–14:00</span></span></label>
+                  <label class="chip chip--franja" data-franja-tarde><input type="radio" name="franja" value="tarde"><span><span data-t="cita.tarde">Tarde</span> <span class="chip__sub cifras" data-franja-horas="tarde">15:00–19:30</span></span></label>
+                </div>
+                <p class="form__error" id="err-franja" data-error="franja" hidden></p>
+                <p class="form__nota" data-t="cita.preferencia">Es una preferencia: te llamamos para confirmar la hora.</p>
+              </fieldset>
+
+              <!-- Paso 4 -->
+              <fieldset class="form__paso" data-paso="4">
+                <legend class="form__pregunta" tabindex="-1" data-t="cita.q4">Tus datos</legend>
+                <div class="campo">
+                  <label class="campo__etiqueta" for="f-nombre" data-t="cita.nombre">Nombre</label>
+                  <input class="campo__control" id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" aria-describedby="err-nombre">
+                  <p class="form__error" id="err-nombre" data-error="nombre" hidden></p>
+                </div>
+                <div class="campo">
+                  <label class="campo__etiqueta" for="f-movil" data-t="cita.movil">Móvil</label>
+                  <input class="campo__control cifras" id="f-movil" name="movil" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" aria-describedby="err-movil">
+                  <p class="form__error" id="err-movil" data-error="movil" hidden></p>
+                </div>
+                <div class="campo campo--mitad">
+                  <label class="campo__etiqueta" for="f-matricula" data-t="cita.matricula">Matrícula</label>
+                  <input class="campo__control campo__control--matricula" id="f-matricula" name="matricula" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" aria-describedby="ayuda-matricula err-matricula">
+                  <p class="campo__ayuda" id="ayuda-matricula" data-t="cita.matriculaAyuda">Por ejemplo: 1234 BCD o B 1234 XY</p>
+                  <p class="form__error" id="err-matricula" data-error="matricula" hidden></p>
+                </div>
+                <div class="campo campo--mitad">
+                  <label class="campo__etiqueta" for="f-modelo"><span data-t="cita.modelo">Marca y modelo</span> <span class="campo__opcional" data-t="cita.opcional">(opcional)</span></label>
+                  <input class="campo__control" id="f-modelo" name="modelo" type="text" autocomplete="off" maxlength="60">
+                </div>
+                <div class="campo campo--check">
+                  <label class="check">
+                    <input type="checkbox" name="privacidad" value="si" required aria-describedby="err-privacidad">
+                    <span data-t="cita.privacidad">He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span>
+                  </label>
+                  <p class="form__error" id="err-privacidad" data-error="privacidad" hidden></p>
+                </div>
+                <div class="envio-fallo" data-fallo role="alert" hidden>
+                  <p data-t="cita.fallo">No hemos podido enviar la cita. Tus datos siguen aquí: vuelve a intentarlo o llámanos.</p>
+                  <a class="btn btn--secundario" href="tel:+34933995504"><span data-t="hero.llamar">Llamar</span> <span class="cifras">933 99 55 04</span></a>
+                </div>
+              </fieldset>
+
+              <!-- Paso 5: confirmación -->
+              <div class="form__paso form__paso--fin" data-paso="5" hidden>
+                <h3 class="form__pregunta confirmacion__titulo" tabindex="-1" data-t="cita.okTitulo">Cita pedida.</h3>
+                <p class="confirmacion__texto" data-t="cita.okTexto">Te llamaremos para confirmarla.</p>
+                <dl class="resumen" data-resumen></dl>
+                <p class="confirmacion__demo" data-demo hidden data-t="cita.demo">Modo demostración: esta solicitud no se ha enviado ni guardado.</p>
+                <button class="btn btn--secundario" type="button" data-otra data-t="cita.otra">Pedir otra cita</button>
+              </div>
+            </div>
+
+            <div class="form__navegacion" data-navegacion>
+              <button class="btn btn--secundario" type="button" data-atras hidden data-t="cita.volver">Volver</button>
+              <button class="btn btn--principal btn--grande" type="button" data-siguiente hidden data-t="cita.seguir">Seguir</button>
+              <button class="btn btn--principal btn--grande solo-js" type="submit" data-enviar data-t="cita.enviar">Pedir cita</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EL TALLER ============ -->
+    <section class="taller" id="taller" aria-labelledby="taller-titulo">
+      <div class="taller__texto">
+        <h2 class="titulo" id="taller-titulo" data-lineas data-t="taller.titulo">El taller</h2>
+        <p data-t="taller.p1">Un taller de barrio en la avenida de Sant Salvador, en Badalona. Abrimos de lunes a sábado y te atendemos en persona.</p>
+        <p data-t="taller.p2">Si tienes dudas con tu coche, pásate o llámanos.</p>
+      </div>
+      <figure class="taller__foto taller__foto--principal foto-revela">
+        <a class="taller__marco" href="assets/img/remm-taller-elevador-1360.webp" data-ver data-ver-ancho="1360" data-ver-alto="907">
+          <picture>
+            <source type="image/avif" srcset="assets/img/remm-taller-elevador-640.avif 640w, assets/img/remm-taller-elevador-1024.avif 1024w, assets/img/remm-taller-elevador-1360.avif 1360w" sizes="(min-width: 960px) 56vw, (min-width: 720px) 75vw, 100vw">
+            <img src="assets/img/remm-taller-elevador-1024.webp" srcset="assets/img/remm-taller-elevador-640.webp 640w, assets/img/remm-taller-elevador-1024.webp 1024w, assets/img/remm-taller-elevador-1360.webp 1360w" sizes="(min-width: 960px) 56vw, (min-width: 720px) 75vw, 100vw" width="1360" height="907" alt="Elevador de coches en un taller" data-t-attr="alt:taller.altElevador" loading="lazy" decoding="async">
+          </picture>
+        </a>
+      </figure>
+      <figure class="taller__foto taller__foto--secundaria foto-revela">
+        <a class="taller__marco" href="assets/img/remm-taller-herramientas-1360.webp" data-ver data-ver-ancho="1360" data-ver-alto="907">
+          <picture>
+            <source type="image/avif" srcset="assets/img/remm-taller-herramientas-640.avif 640w, assets/img/remm-taller-herramientas-1024.avif 1024w, assets/img/remm-taller-herramientas-1360.avif 1360w" sizes="(min-width: 960px) 44vw, (min-width: 720px) 62vw, 120vw">
+            <img src="assets/img/remm-taller-herramientas-1024.webp" srcset="assets/img/remm-taller-herramientas-640.webp 640w, assets/img/remm-taller-herramientas-1024.webp 1024w, assets/img/remm-taller-herramientas-1360.webp 1360w" sizes="(min-width: 960px) 44vw, (min-width: 720px) 62vw, 120vw" width="1360" height="907" alt="Herramientas de taller ordenadas" data-t-attr="alt:taller.altHerramientas" loading="lazy" decoding="async">
+          </picture>
+        </a>
+      </figure>
+    </section>
+
+    <!-- ============ OPINIONES ============ -->
+    <section class="opiniones" id="opiniones" aria-labelledby="opiniones-titulo">
+      <p class="opiniones__nota cifras" aria-hidden="true">4,7</p>
+      <div class="opiniones__texto">
+        <h2 class="titulo titulo--medio" id="opiniones-titulo" data-lineas data-t="opiniones.titulo">4,7 en Google</h2>
+        <div class="estrellas" role="img" aria-label="4,7 sobre 5" data-t-attr="aria-label:opiniones.estrellasAria">
+          <span class="estrellas__fondo" aria-hidden="true">★★★★★</span>
+          <span class="estrellas__lleno" aria-hidden="true">★★★★★</span>
+        </div>
+        <p data-t="opiniones.detalle">Sobre 5, con 99 opiniones en Google (diciembre de 2026).</p>
+        <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Remm%20Badalona" target="_blank" rel="noopener"><span data-t="opiniones.enlace">Leer las opiniones en Google</span> <span aria-hidden="true">→</span><span class="sr-only" data-t="comun.nuevaVentana">(se abre en otra pestaña)</span></a>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS ============ -->
+    <section class="preguntas persiana" id="preguntas" aria-labelledby="preguntas-titulo">
+      <h2 class="titulo" id="preguntas-titulo" data-lineas data-t="faq.titulo">Preguntas frecuentes</h2>
+      <div class="preguntas__lista">
+        <details class="pregunta">
+          <summary><span data-t="faq.q1">¿Abrís los sábados?</span><span class="pregunta__signo" aria-hidden="true"></span></summary>
+          <p data-t="faq.a1">Sí, los sábados abrimos de 10:00 a 14:00. Los sábados por la tarde y los domingos está cerrado.</p>
+        </details>
+        <details class="pregunta">
+          <summary><span data-t="faq.q2">¿Hacéis pre-ITV?</span><span class="pregunta__signo" aria-hidden="true"></span></summary>
+          <p data-t="faq.a2">Sí. Repasamos el coche antes de que pase la ITV para ver lo que podría dar problemas. Al pedir cita, elige «Pre-ITV».</p>
+        </details>
+        <details class="pregunta">
+          <summary><span data-t="faq.q3">¿Podéis revisar un coche antes de comprarlo?</span><span class="pregunta__signo" aria-hidden="true"></span></summary>
+          <p data-t="faq.a3">Sí. Tráelo antes de cerrar la compra y te contamos cómo lo vemos. Al pedir cita, elige «Revisión antes de comprar».</p>
+        </details>
+        <details class="pregunta">
+          <summary><span data-t="faq.q4">¿Cómo se confirma la cita?</span><span class="pregunta__signo" aria-hidden="true"></span></summary>
+          <p data-t="faq.a4">Cuando la pides por la web, te llamamos al móvil que nos dejes para confirmar el día y la hora. Si lo prefieres, llámanos al 933 99 55 04.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ DÓNDE ESTAMOS ============ -->
+    <section class="donde" id="contacto" aria-labelledby="donde-titulo" data-tras-persiana>
+      <h2 class="titulo" id="donde-titulo" data-lineas data-t="donde.titulo">Dónde estamos</h2>
+      <address class="donde__direccion">
+        <span class="donde__calle" data-t="donde.calle">Av. de Sant Salvador, 62</span>
+        <span class="donde__cp" data-t="donde.cp">08913 Badalona</span>
+      </address>
+
+      <div class="donde__rejilla">
+        <div class="donde__horario">
+          <h3 class="subtitulo" data-t="donde.horario">Horario</h3>
+          <table class="horario cifras" data-horario>
+            <tbody>
+              <tr data-dia="1"><th scope="row" data-t="dias.l">Lunes</th><td><span class="tramo">9:00–14:00</span><span class="tramo-sep"> · </span><span class="tramo">15:00–19:30</span></td></tr>
+              <tr data-dia="2"><th scope="row" data-t="dias.m">Martes</th><td><span class="tramo">9:00–14:00</span><span class="tramo-sep"> · </span><span class="tramo">15:00–19:30</span></td></tr>
+              <tr data-dia="3"><th scope="row" data-t="dias.x">Miércoles</th><td><span class="tramo">9:00–14:00</span><span class="tramo-sep"> · </span><span class="tramo">15:00–19:30</span></td></tr>
+              <tr data-dia="4"><th scope="row" data-t="dias.j">Jueves</th><td><span class="tramo">9:00–14:00</span><span class="tramo-sep"> · </span><span class="tramo">15:00–19:30</span></td></tr>
+              <tr data-dia="5"><th scope="row" data-t="dias.v">Viernes</th><td><span class="tramo">9:00–14:00</span><span class="tramo-sep"> · </span><span class="tramo">15:00–19:30</span></td></tr>
+              <tr data-dia="6"><th scope="row" data-t="dias.s">Sábado</th><td>10:00–14:00</td></tr>
+              <tr data-dia="0"><th scope="row" data-t="dias.d">Domingo</th><td data-t="dias.cerrado">Cerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="donde__contacto">
+          <h3 class="subtitulo" data-t="donde.telefono">Teléfono</h3>
+          <a class="donde__tel cifras" href="tel:+34933995504">933 99 55 04</a>
+          <div class="donde__botones">
+            <a class="btn btn--principal btn--grande btn--iman" href="#cita" data-t="nav.cita">Pedir cita</a>
+            <a class="btn btn--secundario btn--grande" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20de%20Sant%20Salvador%2062%2C%2008913%20Badalona" target="_blank" rel="noopener"><span data-t="donde.llegar">Cómo llegar</span><span class="sr-only" data-t="comun.nuevaVentana">(se abre en otra pestaña)</span></a>
+          </div>
+          <p class="donde__extras" data-t="donde.extras">Acceso para silla de ruedas · Aseo · Pago con tarjeta y con el móvil</p>
+        </div>
+
+        <div class="mapa" data-mapa>
+          <div class="mapa__tapa">
+            <svg class="mapa__dibujo" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g class="mapa__manzanas">
+                <path d="M-20 -20h120l14 76h-134z M140 -20h130l-8 66h-114z M300 -20h120v52h-112z M-20 84h142l12 66h-154z M160 74h96l-10 60h-76z M290 66h130v54h-136z M-20 178h160l20 100h-180z M206 160h50l-10 110h-60z M290 148h130v130h-150z"/>
+              </g>
+              <path class="mapa__calle mapa__calle--fina" d="M128 -10 L176 270 M282 -10 L262 270 M-10 70 L410 52"/>
+              <path class="mapa__calle" d="M-10 172 L410 128"/>
+              <path class="mapa__eje" d="M-10 172 L410 128"/>
+              <text class="mapa__rotulo" x="40" y="160" transform="rotate(-6 40 160)">Av. de Sant Salvador</text>
+              <circle class="mapa__onda" cx="232" cy="148" r="20"/>
+              <path class="mapa__pin" d="M232 150c-12-16-18-25-18-33a18 18 0 0 1 36 0c0 8-6 17-18 33z"/>
+              <circle class="mapa__pin-centro" cx="232" cy="117" r="6.5"/>
+            </svg>
+            <button class="btn btn--secundario mapa__boton" type="button" data-mapa-boton data-t="donde.verMapa">Ver el mapa</button>
+            <p class="mapa__aviso" data-t="donde.mapaAviso">Al cargar el mapa, Google puede usar cookies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="pie__fila">
+      <div class="pie__marca">
+        <p class="pie__nombre">Talleres Remm</p>
+        <p class="cifras"><span data-t="donde.calle">Av. de Sant Salvador, 62</span>, <span data-t="donde.cp">08913 Badalona</span></p>
+        <p><a class="cifras" href="tel:+34933995504">933 99 55 04</a></p>
+      </div>
+      <ul class="pie__legal">
+        <li><a href="aviso-legal.html" data-t="pie.aviso">Aviso legal</a></li>
+        <li><a href="privacidad.html" data-t="pie.privacidad">Privacidad</a></li>
+        <li><a href="cookies.html" data-t="pie.cookies">Cookies</a></li>
+      </ul>
+    </div>
+    <div class="pie__fila pie__fila--baja">
+      <p data-t="pie.onnex">Citas conectadas con Onnex</p>
+      <p data-t="pie.fotos">Las fotos de esta web son ilustrativas.</p>
+      <p>© 2026 Talleres Remm</p>
+    </div>
+  </footer>
+
+  <!-- Barra inferior en móvil -->
+  <nav class="barra-movil" aria-label="Acciones rápidas" data-t-attr="aria-label:nav.rapidas">
+    <a class="barra-movil__btn" href="tel:+34933995504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.3 4.1-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.1 1.3.4 2.6a2 2 0 0 1-2 2.1A17 17 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2Z"/></svg><span data-t="nav.llamar">Llamar</span></a>
+    <a class="barra-movil__btn barra-movil__btn--cita" href="#cita" data-t="nav.cita">Pedir cita</a>
+  </nav>
+
+  <!-- Visor de fotos -->
+  <dialog class="visor" data-visor-dialogo aria-label="Imagen ampliada" data-t-attr="aria-label:comun.visor">
+    <img alt="" data-visor-img>
+    <button class="visor__cerrar" type="button" data-visor-cerrar data-t="comun.cerrar">Cerrar</button>
+  </dialog>
+
+  <!-- Cursor propio y lámpara (solo decoración) -->
+  <div class="lampara" aria-hidden="true" data-lampara></div>
+  <div class="cursor" aria-hidden="true" data-cursor>
+    <div class="cursor__anillo" data-anillo><span class="cursor__ver" data-t="comun.ver">Ver</span></div>
+    <div class="cursor__punto" data-punto></div>
+  </div>
+</body>
+</html>

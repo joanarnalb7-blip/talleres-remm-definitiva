@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookies · Talleres Remm</title>
+  <!-- DEMO: quitar esta línea al publicar (ver PENDIENTE.md) -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement, t = "claro";
+      try { var s = localStorage.getItem("remm-tema"); if (s === "oscuro" || s === "claro") t = s; } catch (e) {}
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261216">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera cabecera--legal">
+    <div class="cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Talleres Remm, volver al inicio"><img src="assets/favicon.svg" width="34" height="32" alt=""></a>
+      <a class="btn btn--secundario" href="index.html">Volver a la web</a>
+    </div>
+  </header>
+  <main id="contenido" class="legal">
+    <h1 class="titulo">Cookies</h1>
+    <h2>Esta web no usa cookies propias</h2>
+    <p>No hay cookies de publicidad ni de analítica.</p>
+    <h2>Lo único que se guarda en tu navegador</h2>
+    <ul><li><strong>remm-tema</strong>: recuerda si elegiste el modo claro u oscuro. Se guarda en tu navegador (almacenamiento local), no se envía a ningún sitio.</li></ul>
+    <h2>El mapa</h2>
+    <p>El mapa de Google solo se carga si pulsas «Ver el mapa». A partir de ese momento, Google puede usar sus propias cookies. Puedes ver cómo llegar sin cargarlo con el enlace «Cómo llegar».</p>
+  </main>
+  <footer class="pie" style="padding-bottom:48px">
+    <div class="pie__fila pie__fila--baja" style="margin-top:0;border:0;padding-top:0">
+      <p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
+      <p>© 2026 Talleres Remm</p>
+    </div>
+  </footer>
+</body>
+</html>
