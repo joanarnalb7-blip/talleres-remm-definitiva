@@ -4,6 +4,10 @@ En la web no se ha inventado nada. Cada dato o falta o está marcado aquí para 
 Ya están confirmados el nombre, el teléfono (933 99 55 04) y el horario.
 
 ## Antes de publicar
+- [ ] **Vista previa para los socios**: desde el 2026-12-16 la web se ve en GitHub Pages,
+      https://joanarnalb7-blip.github.io/talleres-remm-definitiva/ , con el repositorio en
+      público. No es el hosting definitivo. Cuando esté en Hostinger, desactivar Pages
+      (Settings → Pages) y, si se quiere, volver a poner el repositorio en privado.
 - [ ] **Quitar `noindex`**: borrar `<meta name="robots" content="noindex, nofollow">` en
       `index.html`, `aviso-legal.html`, `privacidad.html` y `cookies.html`. Ahora está puesto
       a propósito para que Google no indexe la versión de prueba.
