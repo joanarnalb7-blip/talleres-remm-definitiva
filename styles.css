@@ -1604,3 +1604,7 @@ html:not(.js) .cuadro { display: none; }
 @media (min-width: 720px) and (max-width: 1023px), (max-width: 719px) and (max-height: 700px) {
   .coche, .hero__faro { display: none; }
 }
+/* Móvil: la coma del 4,7 grande baja por debajo de su línea; se le deja sitio para que no toque el título */
+@media (max-width: 719px) {
+  .opiniones__nota { padding-bottom: .16em; }
+}
