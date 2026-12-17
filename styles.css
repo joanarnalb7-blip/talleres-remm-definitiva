@@ -1520,7 +1520,7 @@ html:not(.js) .cuadro { display: none; }
 
 /* Reflejo: franja de luz recortada con la silueta del coche. Sin mask-image no se pinta. */
 .coche__reflejo { display: none; }
-@supports ((mask-image: url("x.png")) or (-webkit-mask-image: url("x.png"))) {
+@supports ((mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))) {
   .coche__reflejo {
     display: block; position: absolute; inset: 0; overflow: hidden;
     -webkit-mask: url("assets/img/remm-coche-480.webp") right bottom / contain no-repeat;
