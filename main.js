@@ -675,8 +675,30 @@
      7. Servicios: al pasar se ve la foto/dibujo y la frase;
         en móvil se despliega al tocar.
      ------------------------------------------------------------- */
+  /* Deja anotado en el formulario de cita un motivo y, si hace falta, una nota */
+  function prepararCita(motivo, nota) {
+    var form = $("[data-form]");
+    if (!form) return;
+    var r = motivo && form.querySelector('input[name="motivo"][value="' + motivo + '"]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    var d = form.querySelector('textarea[name="detalle"]');
+    if (d && nota && d.value.indexOf(nota) === -1) d.value = d.value ? nota + " " + d.value : nota;
+  }
+
   function initServicios() {
-    $$("[data-servicio]").forEach(function (li) {
+    var lista = $("[data-servicios]");
+    if (!lista) return;
+    var filas = $$("[data-servicio]", lista);
+    var flot = $("[data-flotante]");
+    var usar = !!flot && punteroFino && !reducido;
+    // fuera de la sección: la sección se mueve con transform durante el viaje y
+    // un position: fixed dentro de un elemento transformado deja de ir con la pantalla
+    if (flot) document.body.appendChild(flot);
+    var actual = null, x = 0, y = 0, tx = 0, ty = 0, giro = 0, corriendo = false, visible = false;
+
+    function ocultar() { visible = false; if (flot) flot.classList.remove("visible"); }
+
+    filas.forEach(function (li) {
       var b = $(".servicio__boton", li);
       if (!b) return;
       b.setAttribute("aria-expanded", "false");
@@ -684,8 +706,88 @@
         var abrir = !li.classList.contains("abierto");
         li.classList.toggle("abierto", abrir);
         b.setAttribute("aria-expanded", abrir ? "true" : "false");
+        if (abrir) ocultar();
       });
+      var enlace = $("[data-cita-motivo]", li);
+      if (enlace) enlace.addEventListener("click", function () { prepararCita(enlace.getAttribute("data-cita-motivo")); });
     });
+
+    // Banda capri: entra por el lado más cercano al cursor y sale por donde se va
+    function lado(li, e) {
+      var r = $(".servicio__cabeza", li).getBoundingClientRect();
+      var d = [["arriba", e.clientY - r.top], ["abajo", r.bottom - e.clientY], ["izq", (e.clientX - r.left) * .25], ["der", (r.right - e.clientX) * .25]];
+      d.sort(function (p, q) { return p[1] - q[1]; });
+      return d[0][0];
+    }
+    filas.forEach(function (li) {
+      var cab = $(".servicio__cabeza", li);
+      var b = $(".servicio__boton", li);
+      cab.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        li.setAttribute("data-lado", lado(li, e));
+        requestAnimationFrame(function () { li.classList.add("activa"); });
+        mostrar(li);
+      });
+      cab.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
+        li.setAttribute("data-lado", lado(li, e));
+        li.classList.remove("activa");
+      });
+      b.addEventListener("focus", function () {
+        if (b.matches(":focus-visible")) { li.setAttribute("data-lado", "izq"); li.classList.add("activa"); }
+      });
+      b.addEventListener("blur", function () { li.classList.remove("activa"); });
+    });
+
+    // Foto que sigue al cursor con una ligera inclinación. Nunca tapa el nombre de la fila activa.
+    function mostrar(li) {
+      if (!usar) return;
+      if (li.classList.contains("abierto")) { ocultar(); return; }
+      if (actual !== li) {
+        var pic = $(".servicio__media picture", li);
+        flot.innerHTML = "";
+        if (pic) {
+          var c = pic.cloneNode(true);
+          $$("source, img", c).forEach(function (n) { n.setAttribute("sizes", "290px"); });
+          var im = $("img", c);
+          im.setAttribute("loading", "eager");
+          im.setAttribute("alt", "");
+          flot.appendChild(c);
+        }
+        actual = li;
+      }
+      visible = true;
+      flot.classList.add("visible");
+      if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
+    }
+    function paso() {
+      var ox = x;
+      x += (tx - x) * .16;
+      y += (ty - y) * .16;
+      giro += (Math.max(-7, Math.min(7, (x - ox) * .5)) - giro) * .12;
+      flot.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + giro.toFixed(2) + "deg)";
+      if (visible || Math.abs(tx - x) > .5) requestAnimationFrame(paso);
+      else corriendo = false;
+    }
+    if (usar) {
+      lista.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || !actual) return;
+        var w = flot.offsetWidth, h = flot.offsetHeight;
+        var nombre = $(".servicio__boton > span", actual).getBoundingClientRect();
+        var px = Math.max(e.clientX + 36, nombre.right + 28);   // siempre a la derecha del nombre
+        if (px + w > innerWidth - 12) px = innerWidth - 12 - w;
+        if (px < nombre.right + 8) {                              // no cabe: por encima de la fila
+          tx = e.clientX - w / 2;
+          ty = actual.getBoundingClientRect().top - h - 12;
+        } else {
+          tx = px;
+          ty = e.clientY - h / 2;
+        }
+        if (!visible || !flot.style.transform) { x = tx; y = ty; }
+      });
+      lista.addEventListener("pointerleave", ocultar);
+      addEventListener("scroll", function () { if (visible && !lista.matches(":hover")) ocultar(); }, { passive: true });
+    }
   }
 
   /* -------------------------------------------------------------
@@ -1077,6 +1179,177 @@
   }
 
   /* -------------------------------------------------------------
+     D. ¿Se te ha encendido una luz? Al pulsar un testigo se enciende,
+        la aguja marca la urgencia y cambia el texto. «Para ya» → Llamar
+        ahora; el resto → Pedir cita con el testigo anotado.
+     ------------------------------------------------------------- */
+  function initTestigos() {
+    var cuadro = $("[data-cuadro]");
+    if (!cuadro) return;
+    var botones = $$("[data-testigo]", cuadro);
+    var aguja = $("[data-aguja]", cuadro);
+    var pUrg = $("[data-pantalla-urgencia]", cuadro);
+    var pNom = $("[data-pantalla-nombre]", cuadro);
+    var pTxt = $("[data-pantalla-texto]", cuadro);
+    var acc = $("[data-pantalla-accion]", cuadro);
+    var llamar = $("[data-accion-llamar]", cuadro);
+    var cita = $("[data-accion-cita]", cuadro);
+    var GIRO = { pronto: 0, para: 58 };
+    var actual = null;
+
+    function texto(sel) { var el = $(sel); return el ? el.textContent.trim() : ""; }
+    function encender(b) {
+      var id = b.getAttribute("data-testigo");
+      var urg = b.getAttribute("data-urgencia");
+      var nombre = $(".testigo__nombre", b).textContent.trim();
+      actual = b;
+      botones.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      cuadro.setAttribute("data-urgencia", urg);
+      cuadro.setAttribute("data-color", b.getAttribute("data-color"));
+      aguja.style.setProperty("--giro", GIRO[urg] + "deg");
+      pUrg.textContent = texto('[data-urgencias] [data-u="' + urg + '"]');
+      pNom.textContent = nombre;
+      pTxt.textContent = texto('[data-testigos-textos] [data-para="' + id + '"] dd');
+      acc.hidden = false;
+      llamar.hidden = urg !== "para";
+      cita.hidden = urg === "para";
+    }
+    botones.forEach(function (b, i) {
+      b.addEventListener("click", function () { encender(b); });
+      b.addEventListener("keydown", function (e) {        // flechas para moverse por el cuadro
+        var k = e.key, n = null;
+        if (k === "ArrowRight" || k === "ArrowDown") n = botones[(i + 1) % botones.length];
+        if (k === "ArrowLeft" || k === "ArrowUp") n = botones[(i - 1 + botones.length) % botones.length];
+        if (n) { e.preventDefault(); n.focus(); }
+      });
+    });
+    cita.addEventListener("click", function () {
+      if (!actual) return;
+      var nota = texto('[data-urgencias] [data-u="nota"]') + " " + $(".testigo__nombre", actual).textContent.trim() + ".";
+      prepararCita("testigo", nota);
+    });
+  }
+
+  /* -------------------------------------------------------------
+     E. Cómo trabajamos: la línea capri avanza con el scroll y cada
+        paso se marca al llegar; si hay fotos reales, cambia la foto.
+     ------------------------------------------------------------- */
+  function initPasos() {
+    var sec = $("[data-pasos]");
+    if (!sec) return;
+    var linea = $("[data-pasos-linea]", sec);
+    var col = $(".pasos__columna", sec);
+    var pasos = $$(".paso", sec);
+    var fotos = $$("[data-paso-foto]", sec);
+    var pendiente = false;
+    function pintar() {
+      pendiente = false;
+      var r = col.getBoundingClientRect();
+      var meta = innerHeight * .6;                       // la línea llega a la altura del 60 % de la pantalla
+      var k = Math.max(0, Math.min(1, (meta - r.top) / r.height));
+      if (reducido) k = 1;
+      linea.style.setProperty("--avance", k.toFixed(4));
+      var activo = 1;
+      pasos.forEach(function (p, i) {
+        var hecho = reducido || p.getBoundingClientRect().top + 28 <= meta;
+        p.classList.toggle("hecho", hecho);
+        if (hecho) activo = i + 1;
+      });
+      fotos.forEach(function (f) { f.classList.toggle("activa", +f.getAttribute("data-paso-foto") === activo); });
+    }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    pintar();
+  }
+
+  /* -------------------------------------------------------------
+     F. Galería del taller: se arrastra con el ratón, avanza con los
+        botones y con las flechas del teclado. En táctil, el scroll
+        horizontal es el nativo: el vertical nunca se bloquea.
+     ------------------------------------------------------------- */
+  function initGaleria() {
+    var gal = $("[data-galeria]");
+    if (!gal) return;
+    var pista = $("[data-galeria-pista]", gal);
+    var items = $$(".galeria__item", pista);
+    if (!items.length) { gal.hidden = true; return; }
+    gal.hidden = false;
+    var atras = $("[data-galeria-atras]", gal), sig = $("[data-galeria-sig]", gal);
+    function paso() { return items[0].getBoundingClientRect().width + 16; }
+    function mover(dir) { pista.scrollBy({ left: dir * paso(), behavior: reducido ? "auto" : "smooth" }); }
+    function estado() {
+      atras.disabled = pista.scrollLeft < 4;
+      sig.disabled = pista.scrollLeft > pista.scrollWidth - pista.clientWidth - 4;
+    }
+    atras.addEventListener("click", function () { mover(-1); });
+    sig.addEventListener("click", function () { mover(1); });
+    pista.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); mover(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); mover(-1); }
+    });
+    pista.addEventListener("scroll", estado, { passive: true });
+    // arrastre con ratón (el táctil usa el desplazamiento nativo)
+    var x0 = 0, s0 = 0, arrastra = false, movido = false;
+    pista.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arrastra = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft;
+    });
+    addEventListener("pointermove", function (e) {
+      if (!arrastra) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 4) { movido = true; pista.classList.add("arrastrando"); }
+      if (movido) pista.scrollLeft = s0 - dx;
+    });
+    addEventListener("pointerup", function () {
+      if (!arrastra) return;
+      arrastra = false;
+      if (movido) {
+        pista.classList.remove("arrastrando");
+        var i = Math.round(pista.scrollLeft / paso());
+        pista.scrollTo({ left: i * paso(), behavior: reducido ? "auto" : "smooth" });
+      }
+    });
+    pista.addEventListener("click", function (e) { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
+    estado();
+  }
+
+  /* -------------------------------------------------------------
+     G. Orden de trabajo: la hoja se rellena con servicio, día,
+        franja y matrícula a medida que se contesta el formulario.
+     ------------------------------------------------------------- */
+  function initOrden() {
+    var form = $("[data-form]"), orden = $("[data-orden]");
+    if (!form || !orden) return;
+    function poner(campo, valor) {
+      var dd = $('[data-orden-campo="' + campo + '"]', orden);
+      var v = valor || "—";
+      if (dd.textContent === v) return;
+      dd.textContent = v;
+      dd.classList.remove("lleno");
+      if (valor) { dd.offsetWidth; dd.classList.add("lleno"); }
+    }
+    function etiqueta(input) {
+      if (!input) return "";
+      if (input.getAttribute("aria-label")) return input.getAttribute("aria-label");
+      var s = input.parentNode.querySelector("span");
+      return s ? s.textContent.trim() : "";
+    }
+    function actualizar() {
+      poner("motivo", etiqueta(form.querySelector('input[name="motivo"]:checked')));
+      poner("dia", etiqueta(form.querySelector('input[name="dia"]:checked')));
+      var fr = form.querySelector('input[name="franja"]:checked');
+      poner("franja", fr ? fr.parentNode.querySelector("span > span").textContent.trim() : "");
+      var m = $("#f-matricula");
+      poner("matricula", m ? m.value.trim().toUpperCase().replace(/\s+/g, " ") : "");
+    }
+    form.addEventListener("input", actualizar);
+    form.addEventListener("change", actualizar);
+    form.addEventListener("reset", function () { setTimeout(actualizar, 0); });
+    actualizar();
+  }
+
+  /* -------------------------------------------------------------
      Persiana de entrada: tapa la pantalla con REMM rotulado y sube
      con peso. Máximo 1,8 s desde que empieza a cargar la página, una
      vez por sesión; se salta con clic, tecla, rueda o toque.
@@ -1132,6 +1405,10 @@
     safe(initLineas, "lineas");
     safe(initFotos, "fotos");
     safe(initFormulario, "formulario");
+    safe(initTestigos, "testigos");
+    safe(initPasos, "pasos");
+    safe(initGaleria, "galeria");
+    safe(initOrden, "orden");
     safe(initMapa, "mapa");
     safe(initVisor, "visor");
     safe(initPersianas, "persianas");

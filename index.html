@@ -205,145 +205,355 @@
         <figcaption class="ventana__nota" data-t="comun.ilustrativa">Imagen ilustrativa</figcaption>
       </figure>
 
+      <div class="cota" aria-hidden="true"><span class="cifras">01</span><span class="cota__linea"></span><span class="cifras">08</span></div>
       <ol class="lista-servicios" data-servicios>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-1"><span data-t="servicios.s1">Mantenimiento</span></button></h3>
-          <div class="servicio__detalle" id="srv-1">
-            <p data-t="servicios.s1t">Aceite, filtros, líquidos y lo que toque según los kilómetros. Para que el coche no te dé sustos.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">01</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-1"><span data-t="servicios.s1">Mantenimiento</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s1t">Aceite, filtros, líquidos y lo que toque según los kilómetros. Para que el coche no te dé sustos.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-mantenimiento-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+          <div class="servicio__detalle" id="srv-1">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-mantenimiento-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" style="--foco: 45%">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-mantenimiento-640.avif 640w, assets/img/remm-mantenimiento-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
               <img src="assets/img/remm-mantenimiento-640.webp" srcset="assets/img/remm-mantenimiento-640.webp 640w, assets/img/remm-mantenimiento-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Aceite cayendo en el motor de un coche" data-t-attr="alt:servicios.altMantenimiento" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s1a">Se ha encendido el aviso de revisión</li>
+                <li data-t="servicios.s1b">Hace tiempo del último cambio de aceite</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="mantenimiento" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-2"><span data-t="servicios.s2">Frenos</span></button></h3>
-          <div class="servicio__detalle" id="srv-2">
-            <p data-t="servicios.s2t">Pastillas, discos y líquido de frenos. Si notas un ruido al frenar o el pedal raro, tráelo cuanto antes.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">02</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-2"><span data-t="servicios.s2">Frenos</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s2t">Pastillas, discos y líquido de frenos. Si notas un ruido al frenar o el pedal raro, tráelo cuanto antes.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-frenos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928" tabindex="-1" aria-hidden="true">
+          <div class="servicio__detalle" id="srv-2">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-frenos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-frenos-480.avif 480w, assets/img/remm-frenos-928.avif 928w" sizes="(min-width: 960px) 300px, 70vw">
               <img src="assets/img/remm-frenos-480.webp" srcset="assets/img/remm-frenos-480.webp 480w, assets/img/remm-frenos-928.webp 928w" sizes="(min-width: 960px) 300px, 70vw" width="928" height="1152" alt="Disco y pinza de freno de un coche" data-t-attr="alt:servicios.altFrenos" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s2a">Chirrían o vibran al frenar</li>
+                <li data-t="servicios.s2b">El pedal se nota blando o baja mucho</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="frenos" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-3"><span data-t="servicios.s3">Diagnosis</span></button></h3>
-          <div class="servicio__detalle" id="srv-3">
-            <p data-t="servicios.s3t">¿Se ha encendido un testigo? Conectamos el coche, buscamos el origen y te lo explicamos.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">03</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-3"><span data-t="servicios.s3">Diagnosis</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s3t">¿Se ha encendido un testigo? Conectamos el coche, buscamos el origen y te lo explicamos.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto servicio__media--ancha" href="assets/img/remm-motor-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true">
+          <div class="servicio__detalle" id="srv-3">
+            <a class="servicio__media servicio__media--foto servicio__media--ancha" href="assets/img/remm-motor-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-motor-640.avif 640w, assets/img/remm-motor-1248.avif 1248w" sizes="(min-width: 960px) 400px, 80vw">
               <img src="assets/img/remm-motor-640.webp" srcset="assets/img/remm-motor-640.webp 640w, assets/img/remm-motor-1248.webp 1248w" sizes="(min-width: 960px) 400px, 80vw" width="1248" height="832" alt="Manos con una llave trabajando en el motor de un coche" data-t-attr="alt:servicios.altMotor" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s3a">Hay un testigo encendido en el cuadro</li>
+                <li data-t="servicios.s3b">El coche tira menos o da tirones</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="diagnosis" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-4"><span data-t="servicios.s4">Neumáticos</span></button></h3>
-          <div class="servicio__detalle" id="srv-4">
-            <p data-t="servicios.s4t">Miramos el desgaste y la presión, y cambiamos las ruedas cuando hace falta.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">04</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-4"><span data-t="servicios.s4">Neumáticos</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s4t">Miramos el desgaste y la presión, y cambiamos las ruedas cuando hace falta.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-neumaticos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928" tabindex="-1" aria-hidden="true">
+          <div class="servicio__detalle" id="srv-4">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-neumaticos-928.webp" data-ver data-ver-alto="1152" data-ver-ancho="928">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-neumaticos-480.avif 480w, assets/img/remm-neumaticos-928.avif 928w" sizes="(min-width: 960px) 300px, 70vw">
               <img src="assets/img/remm-neumaticos-480.webp" srcset="assets/img/remm-neumaticos-480.webp 480w, assets/img/remm-neumaticos-928.webp 928w" sizes="(min-width: 960px) 300px, 70vw" width="928" height="1152" alt="Rueda de coche con su neumático" data-t-attr="alt:servicios.altNeumaticos" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s4a">Desgaste irregular o poco dibujo</li>
+                <li data-t="servicios.s4b">Una rueda pierde presión a menudo</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="neumaticos" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-5"><span data-t="servicios.s5">Suspensión</span></button></h3>
-          <div class="servicio__detalle" id="srv-5">
-            <p data-t="servicios.s5t">Amortiguadores, rótulas y silentblocks. Si el coche bota, se va de lado o suena en los baches.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">05</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-5"><span data-t="servicios.s5">Suspensión</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s5t">Amortiguadores, rótulas y silentblocks. Si el coche bota, se va de lado o suena en los baches.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-suspension-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+          <div class="servicio__detalle" id="srv-5">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-suspension-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" style="--foco: 45%">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-suspension-640.avif 640w, assets/img/remm-suspension-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
               <img src="assets/img/remm-suspension-640.webp" srcset="assets/img/remm-suspension-640.webp 640w, assets/img/remm-suspension-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Amortiguador con muelle de suspensión" data-t-attr="alt:servicios.altSuspension" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s5a">El coche bota o se va de lado</li>
+                <li data-t="servicios.s5b">Golpes o ruidos en los baches</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="suspension" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-6"><span data-t="servicios.s6">Aire acondicionado</span></button></h3>
-          <div class="servicio__detalle" id="srv-6">
-            <p data-t="servicios.s6t">Si no enfría como antes, lo revisamos y lo dejamos a punto antes del calor.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">06</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-6"><span data-t="servicios.s6">Aire acondicionado</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s6t">Si no enfría como antes, lo revisamos y lo dejamos a punto antes del calor.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-aire-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 45%">
+          <div class="servicio__detalle" id="srv-6">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-aire-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" style="--foco: 45%">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-aire-640.avif 640w, assets/img/remm-aire-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
               <img src="assets/img/remm-aire-640.webp" srcset="assets/img/remm-aire-640.webp 640w, assets/img/remm-aire-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Rejilla de ventilación de un coche" data-t-attr="alt:servicios.altAire" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s6a">No enfría como antes</li>
+                <li data-t="servicios.s6b">Huele raro al encenderlo</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="aire-acondicionado" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-7"><span data-t="servicios.s7">Pre-ITV</span></button></h3>
-          <div class="servicio__detalle" id="srv-7">
-            <p data-t="servicios.s7t">Repasamos el coche antes de la inspección, para que no te lleves sorpresas el día de la ITV.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">07</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-7"><span data-t="servicios.s7">Pre-ITV</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s7t">Repasamos el coche antes de la inspección, para que no te lleves sorpresas el día de la ITV.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-pre-itv-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 62%">
+          <div class="servicio__detalle" id="srv-7">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-pre-itv-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" style="--foco: 62%">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-pre-itv-640.avif 640w, assets/img/remm-pre-itv-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
               <img src="assets/img/remm-pre-itv-640.webp" srcset="assets/img/remm-pre-itv-640.webp 640w, assets/img/remm-pre-itv-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Faro de un coche encendido frente a un panel de comprobación" data-t-attr="alt:servicios.altPreItv" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s7a">Tienes la ITV cerca</li>
+                <li data-t="servicios.s7b">No sabes si pasará luces, frenos o emisiones</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="pre-itv" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
         <li class="servicio" data-servicio>
-          <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-8"><span data-t="servicios.s8">Revisión antes de comprar un coche</span></button></h3>
-          <div class="servicio__detalle" id="srv-8">
-            <p data-t="servicios.s8t">¿Vas a comprar un coche de segunda mano? Tráelo antes de cerrar el trato y te contamos cómo lo vemos.</p>
+          <div class="servicio__cabeza">
+            <span class="servicio__num cifras" aria-hidden="true">08</span>
+            <h3 class="servicio__nombre"><button class="servicio__boton" type="button" aria-expanded="true" aria-controls="srv-8"><span data-t="servicios.s8">Revisión antes de comprar un coche</span></button></h3>
+            <p class="servicio__frase" data-t="servicios.s8t">¿Vas a comprar un coche de segunda mano? Tráelo antes de cerrar el trato y te contamos cómo lo vemos.</p>
+            <span class="servicio__flecha" aria-hidden="true"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg></span>
           </div>
-          <a class="servicio__media servicio__media--foto" href="assets/img/remm-revision-compra-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" tabindex="-1" aria-hidden="true" style="--foco: 40%">
+          <div class="servicio__detalle" id="srv-8">
+            <a class="servicio__media servicio__media--foto" href="assets/img/remm-revision-compra-1248.webp" data-ver data-ver-alto="832" data-ver-ancho="1248" style="--foco: 40%">
             <picture>
               <source type="image/avif" srcset="assets/img/remm-revision-compra-640.avif 640w, assets/img/remm-revision-compra-1248.avif 1248w" sizes="(min-width: 960px) 570px, 360px">
               <img src="assets/img/remm-revision-compra-640.webp" srcset="assets/img/remm-revision-compra-640.webp 640w, assets/img/remm-revision-compra-1248.webp 1248w" sizes="(min-width: 960px) 570px, 360px" width="1248" height="832" alt="Mano revisando con una linterna la carrocería de un coche" data-t-attr="alt:servicios.altRevisionCompra" loading="lazy" decoding="async">
             </picture>
           </a>
+            <div class="servicio__info">
+              <p class="servicio__sintomas-titulo" data-t="servicios.sintomas">Suele notarse así</p>
+              <ul class="servicio__sintomas">
+                <li data-t="servicios.s8a">Vas a comprar un coche de segunda mano</li>
+                <li data-t="servicios.s8b">Quieres saber cómo está antes de pagar</li>
+              </ul>
+              <a class="btn btn--principal" href="#cita" data-cita-motivo="revision-compra" data-t="servicios.cita">Pedir cita</a>
+            </div>
+          </div>
         </li>
       </ol>
+      <div class="servicios__flotante" data-flotante aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ TESTIGOS ============ -->
+    <section class="testigos" id="testigos" aria-labelledby="testigos-titulo">
+      <div class="testigos__texto">
+        <h2 class="titulo" id="testigos-titulo" data-lineas data-t="testigos.titulo">¿Se te ha encendido una luz?</h2>
+        <p data-t="testigos.intro">Pulsa el testigo que ves en tu cuadro y te decimos qué hacer.</p>
+        <p class="testigos__nota" data-t="testigos.nota">Orientación general. Consulta también el manual de tu coche.</p>
+      </div>
+
+      <div class="cuadro" data-cuadro>
+        <span class="tornillo tornillo--1" aria-hidden="true"></span><span class="tornillo tornillo--2" aria-hidden="true"></span><span class="tornillo tornillo--3" aria-hidden="true"></span><span class="tornillo tornillo--4" aria-hidden="true"></span>
+
+        <div class="cuadro__arriba">
+          <svg class="reloj" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path class="reloj__fondo" d="M20 130a100 100 0 0 1 200 0"/>
+            <path class="reloj__zona reloj__zona--cita" d="M20 130a100 100 0 0 1 50-86.6"/>
+            <path class="reloj__zona reloj__zona--pronto" d="M70 43.4a100 100 0 0 1 100 0"/>
+            <path class="reloj__zona reloj__zona--para" d="M170 43.4a100 100 0 0 1 50 86.6"/>
+            <g class="reloj__marcas"><path d="M31.3 80l8.7 5M62 37.5l5 8.7M120 18v10M178 37.5l-5 8.7M208.7 80l-8.7 5"/></g>
+            <text class="reloj__rotulo" x="36" y="146" data-t="testigos.uCita">Pide cita</text>
+            <text class="reloj__rotulo" x="120" y="62" text-anchor="middle" data-t="testigos.uPronto">Pronto</text>
+            <text class="reloj__rotulo" x="204" y="146" text-anchor="end" data-t="testigos.uPara">Para ya</text>
+            <g class="reloj__aguja" data-aguja><path d="M120 130L117 126 120 44 123 126z"/></g>
+            <circle class="reloj__eje" cx="120" cy="130" r="9"/>
+          </svg>
+
+          <div class="cuadro__pantalla" data-pantalla aria-live="polite">
+            <p class="pantalla__urgencia" data-pantalla-urgencia><span data-t="testigos.elige">Elige un testigo</span></p>
+            <p class="pantalla__nombre" data-pantalla-nombre></p>
+            <p class="pantalla__texto" data-pantalla-texto data-t="testigos.ayuda">Te diremos si puedes seguir conduciendo y qué hacer.</p>
+            <div class="pantalla__accion" data-pantalla-accion hidden>
+              <a class="btn btn--aviso" href="tel:+34933995504" data-accion-llamar hidden><span data-t="cita.llamarAhora">Llamar ahora</span> <span class="cifras">933 99 55 04</span></a>
+              <a class="btn btn--principal" href="#cita" data-accion-cita hidden data-t="testigos.pedirCita">Pedir cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cuadro__testigos" role="group" aria-label="Testigos del cuadro" data-t-attr="aria-label:testigos.grupo">
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="motor" data-color="ambar" data-urgencia="pronto">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 13h3v-3h4V7h8v3h4l3 3h2v8h-2l-3 3H11l-3-3H7v-3H4z"/><path d="M15 7V4h-3M13 4h6"/></svg>
+            <span class="testigo__nombre" data-t="testigos.motor">Motor</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="aceite" data-color="rojo" data-urgencia="para">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 12l5 1.5L12 11h7l7 5-1.5 1.5-4-1.5V23H8v-8.5L3 14.5z"/><path d="M28 21.5c0 1.5-.9 2.5-2 2.5s-2-1-2-2.5 2-4 2-4 2 2.5 2 4z"/><path d="M12 11V8h4"/></svg>
+            <span class="testigo__nombre" data-t="testigos.aceite">Aceite</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="temperatura" data-color="rojo" data-urgencia="para">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M14 4h4v13.3a5 5 0 1 1-4 0z"/><path d="M18 8h4M18 12h4"/><path d="M3 27c2.2-1.6 4.4 1.6 6.6 0s4.4 1.6 6.6 0 4.4 1.6 6.6 0 4.4 1.6 6.6 0"/></svg>
+            <span class="testigo__nombre" data-t="testigos.temperatura">Temperatura</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="bateria" data-color="rojo" data-urgencia="pronto">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="10" width="24" height="16" rx="1.5"/><path d="M8 10V7h4v3M20 10V7h4v3M8 18h5M19 18h5M21.5 15.5v5"/></svg>
+            <span class="testigo__nombre" data-t="testigos.bateria">Batería</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="frenos" data-color="rojo" data-urgencia="para">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="8"/><path d="M16 11.5v6M16 20.5v.5"/><path d="M6.5 7a13 13 0 0 0 0 18M25.5 7a13 13 0 0 1 0 18"/></svg>
+            <span class="testigo__nombre" data-t="testigos.frenos">Frenos</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="abs" data-color="ambar" data-urgencia="pronto">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="8.5"/><path d="M6.5 7a13 13 0 0 0 0 18M25.5 7a13 13 0 0 1 0 18"/><text x="16" y="18.6" text-anchor="middle">ABS</text></svg>
+            <span class="testigo__nombre" data-t="testigos.abs">ABS</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="presion" data-color="ambar" data-urgencia="pronto">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 25c-3-3-4.5-7-3.5-11 .8-3 2.5-5.5 4-7h15c1.5 1.5 3.2 4 4 7 1 4-.5 8-3.5 11"/><path d="M5 28h22M9 28v-3M13 28v-3M19 28v-3M23 28v-3"/><path d="M16 11v7M16 21v.5"/></svg>
+            <span class="testigo__nombre" data-t="testigos.presion">Presión de ruedas</span>
+          </button>
+          <button class="testigo" type="button" aria-pressed="false" data-testigo="airbag" data-color="rojo" data-urgencia="pronto">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="2.5"/><path d="M9 10l-1.5 8h6.5l4 7M7.5 11L6 20l4 3"/><circle cx="22" cy="13" r="5.5"/></svg>
+            <span class="testigo__nombre" data-t="testigos.airbag">Airbag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sin JavaScript se leen todos; con JavaScript los usa el cuadro -->
+      <dl class="testigos__lista" data-testigos-textos>
+        <div data-para="motor"><dt data-t="testigos.motor">Motor</dt><dd data-t="testigos.motorT">Puede ser desde un sensor hasta un fallo de encendido. Si está fijo, conduce con suavidad y pide cita. Si parpadea, para en cuanto puedas y llámanos.</dd></div>
+        <div data-para="aceite"><dt data-t="testigos.aceite">Aceite</dt><dd data-t="testigos.aceiteT">Puede faltar presión de aceite. Para en un lugar seguro, apaga el motor y llámanos.</dd></div>
+        <div data-para="temperatura"><dt data-t="testigos.temperatura">Temperatura</dt><dd data-t="testigos.temperaturaT">El motor se está calentando demasiado. Para, apágalo y deja que se enfríe. No abras el tapón del refrigerante en caliente.</dd></div>
+        <div data-para="bateria"><dt data-t="testigos.bateria">Batería</dt><dd data-t="testigos.bateriaT">Puede que no esté cargando y el coche se pare. Evita trayectos largos y llámanos.</dd></div>
+        <div data-para="frenos"><dt data-t="testigos.frenos">Frenos</dt><dd data-t="testigos.frenosT">Comprueba que el freno de mano está quitado. Si sigue encendido, no conduzcas y llámanos.</dd></div>
+        <div data-para="abs"><dt data-t="testigos.abs">ABS</dt><dd data-t="testigos.absT">El coche frena, pero las ruedas pueden bloquearse en una frenada fuerte. Conduce con cuidado y pide cita. Si también se enciende el de frenos, para.</dd></div>
+        <div data-para="presion"><dt data-t="testigos.presion">Presión de ruedas</dt><dd data-t="testigos.presionT">Revisa la presión cuanto antes. Si una rueda está baja a simple vista, no sigas conduciendo.</dd></div>
+        <div data-para="airbag"><dt data-t="testigos.airbag">Airbag</dt><dd data-t="testigos.airbagT">Podría no funcionar en un accidente. Pide cita cuanto antes.</dd></div>
+      </dl>
+      <p hidden data-urgencias><span data-u="pronto" data-t="testigos.urgPronto">Urgencia: pronto</span><span data-u="para" data-t="testigos.urgPara">Urgencia: para ya</span><span data-u="nota" data-t="testigos.notaCita">Testigo encendido:</span></p>
     </section>
 
     <!-- ============ CÓMO TRABAJAMOS ============ -->
-    <section class="pasos persiana" id="como-trabajamos" aria-labelledby="pasos-titulo">
+    <!-- Foto real fija a un lado (cambia en cada paso) y los pasos al otro, unidos por una línea
+         capri que avanza con el scroll. FALTAN LAS FOTOS REALES (ver PENDIENTE.md): cuando las haya,
+         añadir dentro de .pasos__fotos un <figure class="pasos__foto" data-paso-foto="1"> por paso
+         con su <picture>. Mientras no haya, los pasos ocupan todo el ancho. -->
+    <section class="pasos persiana" id="como-trabajamos" aria-labelledby="pasos-titulo" data-pasos>
       <h2 class="titulo" id="pasos-titulo" data-lineas data-t="pasos.titulo">Cómo trabajamos</h2>
-      <ol class="pasos__lista">
-        <li class="paso">
-          <span class="paso__num" aria-hidden="true">1</span>
-          <h3 class="paso__titulo" data-t="pasos.p1">Nos cuentas qué pasa</h3>
-          <p data-t="pasos.p1t">Por teléfono o en el taller. Qué notas, desde cuándo y en qué momento. Cualquier detalle ayuda.</p>
-        </li>
-        <li class="paso">
-          <span class="paso__num" aria-hidden="true">2</span>
-          <h3 class="paso__titulo" data-t="pasos.p2">Revisamos el coche</h3>
-          <p data-t="pasos.p2t">Lo miramos con calma y buscamos el origen del problema, no solo el síntoma.</p>
-        </li>
-        <li class="paso">
-          <span class="paso__num" aria-hidden="true">3</span>
-          <h3 class="paso__titulo" data-t="pasos.p3">Te explicamos qué tiene y decides</h3>
-          <p data-t="pasos.p3t">Te contamos lo que hemos visto, con palabras claras. Lo que se hace, lo decides tú.</p>
-        </li>
-      </ol>
+      <div class="pasos__cuerpo">
+        <div class="pasos__fotos" data-pasos-fotos></div>
+        <div class="pasos__columna">
+        <span class="pasos__linea" aria-hidden="true"><span data-pasos-linea></span></span>
+        <ol class="pasos__lista">
+          <li class="paso" data-paso="1">
+            <span class="paso__num cifras" aria-hidden="true">01</span>
+            <div>
+              <h3 class="paso__titulo" data-t="pasos.p1">Nos cuentas qué pasa</h3>
+              <p data-t="pasos.p1t">Por teléfono o en el taller. Qué notas, desde cuándo y en qué momento. Cualquier detalle ayuda.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="2">
+            <span class="paso__num cifras" aria-hidden="true">02</span>
+            <div>
+              <h3 class="paso__titulo" data-t="pasos.p2">Revisamos el coche</h3>
+              <p data-t="pasos.p2t">Lo miramos con calma y buscamos el origen del problema, no solo el síntoma.</p>
+            </div>
+          </li>
+          <li class="paso" data-paso="3">
+            <span class="paso__num cifras" aria-hidden="true">03</span>
+            <div>
+              <h3 class="paso__titulo" data-t="pasos.p3">Te explicamos qué tiene y decides</h3>
+              <p data-t="pasos.p3t">Te contamos lo que hemos visto, con palabras claras. Lo que se hace, lo decides tú.</p>
+            </div>
+          </li>
+        </ol>
+        </div>
+      </div>
     </section>
 
     <!-- ============ PEDIR CITA ============ -->
     <section class="cita zocalo" id="cita" aria-labelledby="cita-titulo" data-tras-persiana>
-      <div class="cita__fondo foto-revela" aria-hidden="true">
-        <picture>
-          <source type="image/avif" srcset="assets/img/remm-soldadura-768.avif 768w, assets/img/remm-soldadura-1376.avif 1376w" sizes="100vw">
-          <img src="assets/img/remm-soldadura-1376.webp" srcset="assets/img/remm-soldadura-768.webp 768w, assets/img/remm-soldadura-1376.webp 1376w" sizes="100vw" width="1376" height="768" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="cita__rejilla">
-        <div class="cita__intro">
-          <h2 class="titulo titulo--foto" id="cita-titulo" data-lineas data-t="cita.titulo">Pide cita</h2>
-          <p data-t="cita.intro">Cuatro preguntas y listo. Te llamamos para confirmar el día y la hora.</p>
+      <div class="orden">
+        <div class="orden__bloque">
+          <span class="tornillo tornillo--1" aria-hidden="true"></span><span class="tornillo tornillo--2" aria-hidden="true"></span><span class="tornillo tornillo--3" aria-hidden="true"></span><span class="tornillo tornillo--4" aria-hidden="true"></span>
+          <h2 class="titulo" id="cita-titulo" data-lineas data-t="cita.titulo">Pide cita</h2>
+          <p class="orden__intro" data-t="cita.intro">Cuatro preguntas y listo. Te llamamos para confirmar el día y la hora.</p>
+          <dl class="orden__datos">
+            <div><dt data-t="cita.dTaller">Taller</dt><dd>Talleres Remm</dd></div>
+            <div><dt data-t="cita.dDireccion">Dirección</dt><dd><span data-t="donde.calle">Av. de Sant Salvador, 62</span><br>08913 Badalona</dd></div>
+            <div><dt data-t="cita.dTelefono">Teléfono</dt><dd><a class="cifras" href="tel:+34933995504">933 99 55 04</a></dd></div>
+            <div><dt data-t="cita.dHorario">Horario</dt><dd class="cifras"><span data-t="hero.horario1">Lunes a viernes 9:00–14:00 y 15:00–19:30</span><br><span data-t="hero.horario2">Sábado 10:00–14:00 · Domingo cerrado</span></dd></div>
+          </dl>
           <p class="cita__llamar"><span data-t="cita.prefieres">¿Prefieres hablar?</span> <a class="cifras" href="tel:+34933995504">933 99 55 04</a></p>
-          <p class="cita__nota" data-t="comun.ilustrativa">Imagen ilustrativa</p>
         </div>
 
-        <div class="formulario" data-formulario>
+        <div class="formulario orden__hoja" data-formulario>
+          <span class="tornillo tornillo--1" aria-hidden="true"></span><span class="tornillo tornillo--2" aria-hidden="true"></span><span class="tornillo tornillo--3" aria-hidden="true"></span><span class="tornillo tornillo--4" aria-hidden="true"></span>
+          <div class="orden__cabecera">
+            <p class="orden__tipo" data-t="cita.orden">Orden de trabajo</p>
+            <dl class="orden__resumen" data-orden aria-hidden="true">
+              <div><dt data-t="cita.oServicio">Servicio</dt><dd data-orden-campo="motivo">—</dd></div>
+              <div><dt data-t="cita.dia">Día</dt><dd data-orden-campo="dia">—</dd></div>
+              <div><dt data-t="cita.oFranja">Franja</dt><dd data-orden-campo="franja">—</dd></div>
+              <div><dt data-t="cita.matricula">Matrícula</dt><dd class="orden__matricula" data-orden-campo="matricula">—</dd></div>
+            </dl>
+          </div>
           <noscript><p class="formulario__aviso-js" data-t="cita.sinJs">Para pedir cita por la web necesitas JavaScript. También puedes llamarnos al 933 99 55 04.</p></noscript>
 
           <div class="progreso" data-progreso hidden>
@@ -360,7 +570,9 @@
                 <p class="form__grupo-titulo" id="g-servicio" data-t="cita.q1a">Un servicio</p>
                 <div class="chips" role="group" aria-labelledby="g-servicio">
                   <label class="chip"><input type="radio" name="motivo" value="mantenimiento"><span data-t="cita.o.mantenimiento">Mantenimiento</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="diagnosis"><span data-t="cita.o.diagnosis">Diagnosis</span></label>
                   <label class="chip"><input type="radio" name="motivo" value="neumaticos"><span data-t="cita.o.neumaticos">Neumáticos</span></label>
+                  <label class="chip"><input type="radio" name="motivo" value="suspension"><span data-t="cita.o.suspension">Suspensión</span></label>
                   <label class="chip"><input type="radio" name="motivo" value="pre-itv"><span data-t="cita.o.preitv">Pre-ITV</span></label>
                   <label class="chip"><input type="radio" name="motivo" value="aire-acondicionado"><span data-t="cita.o.aire">Aire acondicionado</span></label>
                   <label class="chip"><input type="radio" name="motivo" value="revision-compra"><span data-t="cita.o.compra">Revisión antes de comprar</span></label>
@@ -439,7 +651,10 @@
                 </div>
                 <div class="campo campo--mitad">
                   <label class="campo__etiqueta" for="f-matricula" data-t="cita.matricula">Matrícula</label>
-                  <input class="campo__control campo__control--matricula" id="f-matricula" name="matricula" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" aria-describedby="ayuda-matricula err-matricula">
+                  <div class="matricula">
+                    <span class="matricula__ue" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><g fill="#FFCC00"><circle cx="10" cy="3" r="1"/><circle cx="13.5" cy="4" r="1"/><circle cx="16" cy="6.5" r="1"/><circle cx="17" cy="10" r="1"/><circle cx="16" cy="13.5" r="1"/><circle cx="13.5" cy="16" r="1"/><circle cx="10" cy="17" r="1"/><circle cx="6.5" cy="16" r="1"/><circle cx="4" cy="13.5" r="1"/><circle cx="3" cy="10" r="1"/><circle cx="4" cy="6.5" r="1"/><circle cx="6.5" cy="4" r="1"/></g></svg><span>E</span></span>
+                    <input class="campo__control campo__control--matricula" id="f-matricula" name="matricula" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" aria-describedby="ayuda-matricula err-matricula">
+                  </div>
                   <p class="campo__ayuda" id="ayuda-matricula" data-t="cita.matriculaAyuda">Por ejemplo: 1234 BCD o B 1234 XY</p>
                   <p class="form__error" id="err-matricula" data-error="matricula" hidden></p>
                 </div>
@@ -481,28 +696,23 @@
     </section>
 
     <!-- ============ EL TALLER ============ -->
+    <!-- Galería horizontal con FOTOS REALES del taller (ver PENDIENTE.md). Para añadir una:
+         <li class="galeria__item"><a class="galeria__foto" href="assets/img/remm-real-fachada-1600.webp" data-ver data-ver-ancho="1600" data-ver-alto="1067">
+           <picture>…</picture></a></li>
+         Mientras no haya ninguna, la galería y sus botones no se muestran. -->
     <section class="taller zocalo" id="taller" aria-labelledby="taller-titulo">
       <div class="taller__texto">
-        <h2 class="titulo" id="taller-titulo" data-lineas data-t="taller.titulo">El taller</h2>
+        <h2 class="titulo" id="taller-titulo" data-lineas data-t="taller.titulo">Así es Remm por dentro</h2>
         <p data-t="taller.p1">Un taller de barrio en la avenida de Sant Salvador, en Badalona. Abrimos de lunes a sábado y te atendemos en persona.</p>
         <p data-t="taller.p2">Si tienes dudas con tu coche, pásate o llámanos.</p>
       </div>
-      <figure class="taller__foto taller__foto--principal foto-revela">
-        <a class="taller__marco" href="assets/img/remm-taller-elevador-1360.webp" data-ver data-ver-ancho="1360" data-ver-alto="907">
-          <picture>
-            <source type="image/avif" srcset="assets/img/remm-taller-elevador-640.avif 640w, assets/img/remm-taller-elevador-1024.avif 1024w, assets/img/remm-taller-elevador-1360.avif 1360w" sizes="(min-width: 960px) 56vw, (min-width: 720px) 75vw, 100vw">
-            <img src="assets/img/remm-taller-elevador-1024.webp" srcset="assets/img/remm-taller-elevador-640.webp 640w, assets/img/remm-taller-elevador-1024.webp 1024w, assets/img/remm-taller-elevador-1360.webp 1360w" sizes="(min-width: 960px) 56vw, (min-width: 720px) 75vw, 100vw" width="1360" height="907" alt="Elevador de coches en un taller" data-t-attr="alt:taller.altElevador" loading="lazy" decoding="async">
-          </picture>
-        </a>
-      </figure>
-      <figure class="taller__foto taller__foto--secundaria foto-revela">
-        <a class="taller__marco" href="assets/img/remm-taller-herramientas-1360.webp" data-ver data-ver-ancho="1360" data-ver-alto="907">
-          <picture>
-            <source type="image/avif" srcset="assets/img/remm-taller-herramientas-640.avif 640w, assets/img/remm-taller-herramientas-1024.avif 1024w, assets/img/remm-taller-herramientas-1360.avif 1360w" sizes="(min-width: 960px) 44vw, (min-width: 720px) 62vw, 120vw">
-            <img src="assets/img/remm-taller-herramientas-1024.webp" srcset="assets/img/remm-taller-herramientas-640.webp 640w, assets/img/remm-taller-herramientas-1024.webp 1024w, assets/img/remm-taller-herramientas-1360.webp 1360w" sizes="(min-width: 960px) 44vw, (min-width: 720px) 62vw, 120vw" width="1360" height="907" alt="Herramientas de taller ordenadas" data-t-attr="alt:taller.altHerramientas" loading="lazy" decoding="async">
-          </picture>
-        </a>
-      </figure>
+      <div class="galeria" data-galeria hidden>
+        <ul class="galeria__pista" data-galeria-pista tabindex="0" aria-label="Fotos del taller" data-t-attr="aria-label:taller.galeria"></ul>
+        <div class="galeria__controles">
+          <button class="galeria__boton" type="button" data-galeria-atras><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M46 12H4M14 3L4 12l10 9"/></svg><span class="sr-only" data-t="taller.anterior">Foto anterior</span></button>
+          <button class="galeria__boton" type="button" data-galeria-sig><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M2 12h42M34 3l10 9-10 9"/></svg><span class="sr-only" data-t="taller.siguiente">Foto siguiente</span></button>
+        </div>
+      </div>
     </section>
 
     <!-- ============ OPINIONES ============ -->

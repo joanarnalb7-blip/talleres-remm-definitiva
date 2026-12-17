@@ -7,7 +7,16 @@ Ya están confirmados el nombre, el teléfono (933 99 55 04) y el horario.
 - [ ] **Rama `estetica-taller`** (2026-12-17): títulos en Big Shoulders Display, REMM
       redibujado, zócalo de dos tonos y persiana de entrada. Está solo en este Mac, sin subir:
       la rama `main` es la que se ve en GitHub Pages. Para volver atrás: etiqueta
-      `antes-estetica-taller`.
+      `antes-estetica-taller`. Fase 2 (2026-12-17): lista industrial de servicios, cuadro de
+      testigos, «Cómo trabajamos» con línea capri, galería de «Así es Remm por dentro» y cita
+      como orden de trabajo con matrícula europea.
+- [ ] **Validar los textos nuevos con el taller**: los dos síntomas de cada servicio
+      (`servicios.s1a`…`s8b` en `lib/textos.js`) y los textos del cuadro de testigos.
+- [ ] **Fotos reales pendientes de colocar**: fondo del inicio con lente de diagnóstico (B),
+      una foto por paso en «Cómo trabajamos» (`.pasos__fotos`) y la galería del taller
+      (`.galeria__pista`). Sin fotos, la galería no se muestra y los pasos ocupan todo el ancho.
+- [ ] **Archivos sin uso**: `assets/img/remm-taller-elevador-*` y `remm-taller-herramientas-*`
+      ya no salen en la web (no son fotos del taller). Se pueden borrar antes de subir.
 - [ ] **Vista previa para los socios**: desde el 2026-12-16 la web se ve en GitHub Pages,
       https://joanarnalb7-blip.github.io/talleres-remm-definitiva/ , con el repositorio en
       público. No es el hosting definitivo. Cuando esté en Hostinger, desactivar Pages
