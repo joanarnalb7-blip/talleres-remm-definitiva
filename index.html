@@ -29,16 +29,16 @@
     })();
   </script>
 
-  <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2?v=20261218" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261218" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261218">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2?v=20261218b" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261218b" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261218b">
 
-  <script defer src="lib/gsap.min.js?v=20261218"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261218"></script>
-  <script defer src="lib/manifest.js?v=20261218"></script>
-  <script defer src="lib/textos.js?v=20261218"></script>
-  <script defer src="lib/onnex.js?v=20261218"></script>
-  <script defer src="main.js?v=20261218"></script>
+  <script defer src="lib/gsap.min.js?v=20261218b"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261218b"></script>
+  <script defer src="lib/manifest.js?v=20261218b"></script>
+  <script defer src="lib/textos.js?v=20261218b"></script>
+  <script defer src="lib/onnex.js?v=20261218b"></script>
+  <script defer src="main.js?v=20261218b"></script>
 </head>
 <body>
   <a class="salto" href="#contenido" data-t="nav.salto">Saltar al contenido</a>
@@ -122,6 +122,26 @@
       <h1 class="sr-only" id="hero-titulo" data-t="hero.h1">Talleres Remm, taller mecánico en Badalona</h1>
 
       <div class="remm-hueco" data-remm-hueco aria-hidden="true">
+        <!-- Coche de fondo: una capa por movimiento (salida al bajar, entrada, ratón, suspensión).
+             Estado normal: visible y quieto; si fallan las animaciones o el JS, queda la foto fija. -->
+        <div class="coche" data-coche>
+          <span class="coche__sombra"></span>
+          <div class="coche__salida">
+            <div class="coche__entrada">
+              <div class="coche__raton" data-coche-raton>
+                <div class="coche__suspension">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/remm-coche-480.avif 480w, assets/img/remm-coche-792.avif 792w" sizes="(min-width: 720px) 40vw, 46vw">
+                    <img class="coche__foto" src="assets/img/remm-coche-792.webp" srcset="assets/img/remm-coche-480.webp 480w, assets/img/remm-coche-792.webp 792w" sizes="(min-width: 720px) 40vw, 46vw" width="792" height="788" alt="" decoding="async" fetchpriority="low">
+                  </picture>
+                  <span class="coche__reflejo"></span>
+                  <span class="coche__faro"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="hero__faro" data-faro></span>
         <div class="remm" data-remm>
           <div class="remm__sombras">
             <svg class="remm__sombra" viewBox="0 0 1843 688" data-sombra="0" focusable="false"><use href="#remm-l0"/></svg>

@@ -10,6 +10,9 @@ Ya están confirmados el nombre, el teléfono (933 99 55 04) y el horario.
       `antes-estetica-taller`. Fase 2 (2026-12-17): lista industrial de servicios, cuadro de
       testigos, «Cómo trabajamos» con línea capri, galería de «Así es Remm por dentro» y cita
       como orden de trabajo con matrícula europea.
+- [ ] **Coche de la portada** (`assets/img/remm-coche-*`, recortado de `remm-inicio.png`):
+      revisado en Chrome; falta mirarlo en Safari y Firefox de verdad. Se oculta en tablet
+      (720–1023 px) y en móviles bajos (menos de 700 px de alto) porque quedaba detrás de las letras.
 - [ ] **Validar los textos nuevos con el taller**: los dos síntomas de cada servicio
       (`servicios.s1a`…`s8b` en `lib/textos.js`) y los textos del cuadro de testigos.
 - [ ] **Fotos reales pendientes de colocar**: fondo del inicio con lente de diagnóstico (B),

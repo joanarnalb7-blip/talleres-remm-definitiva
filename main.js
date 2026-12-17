@@ -1443,6 +1443,49 @@
       if (activo && Math.abs(scrollY - puesto) > 3) { if (tw) tw.kill(); activo = false; }
     }, { passive: true });
   }
+
+  /* ---------- Coche de la portada: faro, profundidad con el ratón y pausa ----------
+     Todo lo demás (entrada, suspensión, reflejo, salida) es CSS. Si esto falla, el coche
+     se queda como foto fija. */
+  function initCoche() {
+    var coche = $("[data-coche]"), hero = $(".hero");
+    if (!coche || !hero) return;
+    // Faro: al pasar a oscuro con el interruptor, destello suave (sin animación con movimiento reducido)
+    var temaAntes = html.getAttribute("data-theme"), quitar = 0;
+    new MutationObserver(function () {
+      var t = html.getAttribute("data-theme");
+      if (t === temaAntes) return;
+      if (t === "oscuro" && !reducido) {
+        hero.classList.remove("faro-enciende"); void hero.offsetWidth;
+        hero.classList.add("faro-enciende");
+        clearTimeout(quitar); quitar = setTimeout(function () { hero.classList.remove("faro-enciende"); }, 1300);
+      } else hero.classList.remove("faro-enciende");
+      temaAntes = t;
+    }).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+    // Pausa cuando el inicio no se ve o la pestaña está oculta
+    var visible = true;
+    function pausa() { coche.classList.toggle("coche--pausa", !visible || document.hidden); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; pausa(); }).observe(hero);
+    document.addEventListener("visibilitychange", pausa);
+    // Profundidad: el coche se desplaza como mucho 8 px (las sombras de REMM se mueven más)
+    var capa = $("[data-coche-raton]", coche);
+    if (!capa || reducido || !punteroFino) return;
+    var escritorio = matchMedia("(min-width: 720px)");
+    var obj = { x: 0, y: 0 }, act = { x: 0, y: 0 }, corriendo = false;
+    function paso() {
+      act.x += (obj.x - act.x) * .08; act.y += (obj.y - act.y) * .08;
+      capa.style.transform = "translate3d(" + act.x.toFixed(2) + "px," + act.y.toFixed(2) + "px,0)";
+      if (Math.abs(obj.x - act.x) > .05 || Math.abs(obj.y - act.y) > .05) requestAnimationFrame(paso);
+      else corriendo = false;
+    }
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !escritorio.matches || !visible || scrollY > innerHeight) return;
+      obj.x = -(e.clientX / innerWidth - .5) * 16;   // ±8 px
+      obj.y = -(e.clientY / innerHeight - .5) * 10;  // ±5 px
+      if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
+    }, { passive: true });
+    escritorio.addEventListener && escritorio.addEventListener("change", function () { obj.x = obj.y = 0; if (!corriendo) { corriendo = true; requestAnimationFrame(paso); } });
+  }
   function arrancar() {
     safe(initEntrada, "entrada");
     safe(initInterruptor, "interruptor");
@@ -1464,6 +1507,7 @@
     safe(initVisor, "visor");
     safe(initPersianas, "persianas");
     safe(initSuave, "suave");
+    safe(initCoche, "coche");
     html.classList.add("is-ready");
   }
 
