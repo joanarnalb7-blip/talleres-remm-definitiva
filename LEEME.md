@@ -22,7 +22,7 @@ lib/textos.js         todos los textos (es y ca) generados desde el HTML
 lib/onnex.js          envío de citas, aislado (MODO DEMO, ver docs/onnex.md)
 lib/gsap.min.js, lib/ScrollTrigger.min.js   GSAP 3.12.5 (persianas)
 aviso-legal.html, privacidad.html, cookies.html
-assets/fonts/         Cormorant Garamond 600 y Figtree variable (woff2 recortadas, licencia OFL)
+assets/fonts/         Big Shoulders Display 800 y Figtree variable (woff2 recortadas, licencia OFL)
 assets/img/           fotos en AVIF y WebP, en dos o tres tamaños
 assets/favicon.svg
 .htaccess             caché y compresión para Hostinger (no borrar)

@@ -4,6 +4,10 @@ En la web no se ha inventado nada. Cada dato o falta o está marcado aquí para 
 Ya están confirmados el nombre, el teléfono (933 99 55 04) y el horario.
 
 ## Antes de publicar
+- [ ] **Rama `estetica-taller`** (2026-12-17): títulos en Big Shoulders Display, REMM
+      redibujado, zócalo de dos tonos y persiana de entrada. Está solo en este Mac, sin subir:
+      la rama `main` es la que se ve en GitHub Pages. Para volver atrás: etiqueta
+      `antes-estetica-taller`.
 - [ ] **Vista previa para los socios**: desde el 2026-12-16 la web se ve en GitHub Pages,
       https://joanarnalb7-blip.github.io/talleres-remm-definitiva/ , con el repositorio en
       público. No es el hosting definitivo. Cuando esté en Hostinger, desactivar Pages
@@ -16,6 +20,13 @@ Ya están confirmados el nombre, el teléfono (933 99 55 04) y el horario.
 - [ ] **No subir** `assets/photos/source/`, `tools/` ni los `.md`: son material de trabajo.
 
 ## Lo tiene que dar el taller
+- [ ] **Fotos reales del taller (bloquean parte de «más estética de taller»).** Hacen falta
+      las originales, en su mejor calidad: coche con el capó abierto (fondo del inicio y lente
+      de diagnóstico), fachada con el rótulo, interior con las columnas blancas y azules y
+      coches en reparación (galería «Así es Remm por dentro» y «Cómo trabajamos»). Salen en
+      el vídeo `Descargas/webs ejemplo remm.mov`, pero sus archivos no están en este Mac
+      (2026-12-17). Al recibirlas: tapar matrículas y caras de forma irreversible e igualar
+      la luz de todas antes de usarlas.
 - [ ] **Fotos de «El taller»**: ahora hay dos fotos de ambiente (`remm-taller-elevador`, un
       elevador con un mecánico, y `remm-taller-herramientas`, una pared de herramientas). No
       tienen pie de foto ni se dice que sean el taller o el equipo de Remm. Hay que **confirmar

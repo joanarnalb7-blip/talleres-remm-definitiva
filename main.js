@@ -360,7 +360,7 @@
      ------------------------------------------------------------- */
   var Luz = (function () {
     var remm, sombras, cantos, brillos, foco;
-    var CENTROS = [366, 983, 1663, 2498], CENTRO_Y = 344, ANCHO_VB = 2934;
+    var CENTROS = [194, 541, 984, 1552], CENTRO_Y = 344, ANCHO_VB = 1843;
     var objetivo = null, actual = null, visible = true, auto = false, inicio = 0, iniciado = false;
 
     function init() {
@@ -1077,9 +1077,50 @@
   }
 
   /* -------------------------------------------------------------
+     Persiana de entrada: tapa la pantalla con REMM rotulado y sube
+     con peso. Máximo 1,8 s desde que empieza a cargar la página, una
+     vez por sesión; se salta con clic, tecla, rueda o toque.
+     El contenido ya está debajo; si algo falla, el script del <head>
+     la retira a los 3 s.
+     ------------------------------------------------------------- */
+  function initEntrada() {
+    var el = $("[data-entrada]");
+    if (!el || !html.classList.contains("con-entrada")) return;
+    try { sessionStorage.setItem("remm-entrada", "1"); } catch (e) {}
+    var subiendo = false, hecho = false;
+    var eventos = ["pointerdown", "keydown", "wheel", "touchstart"];
+
+    function fin() {
+      if (hecho) return;
+      hecho = true;
+      html.classList.remove("con-entrada");
+      el.classList.remove("sube");
+      eventos.forEach(function (n) { removeEventListener(n, saltar, true); });
+    }
+    function subir(dur) {
+      if (subiendo) return;
+      subiendo = true;
+      el.style.setProperty("--sube", dur + "ms");
+      el.offsetHeight;                       // fija el punto de partida antes de la transición
+      el.classList.add("sube");
+      // REMM se levanta de la pared cuando la persiana ya ha descubierto casi todo
+      setTimeout(function () { html.classList.remove("con-entrada"); }, dur * .55);
+      setTimeout(fin, dur + 60);
+    }
+    function saltar() { if (!subiendo) subir(380); }   // si ya sube, termina en menos de 1,2 s
+    // entrada por un enlace a una sección o recarga a mitad de página: sin persiana
+    if (location.hash.length > 1 || scrollY > 10) { fin(); return; }
+    eventos.forEach(function (n) { addEventListener(n, saltar, { capture: true, passive: true }); });
+    var espera = Math.max(120, 520 - performance.now());       // un instante quieta, ya rotulada
+    var dur = Math.max(600, Math.min(1150, 1800 - performance.now() - espera));
+    setTimeout(function () { subir(dur); }, espera);
+  }
+
+  /* -------------------------------------------------------------
      Arranque
      ------------------------------------------------------------- */
   function arrancar() {
+    safe(initEntrada, "entrada");
     safe(initInterruptor, "interruptor");
     safe(initMenu, "menu");
     safe(Luz.init, "luz");

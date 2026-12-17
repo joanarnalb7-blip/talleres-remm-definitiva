@@ -18,30 +18,48 @@
       try { var s = localStorage.getItem("remm-tema"); if (s === "oscuro" || s === "claro") t = s; } catch (e) {}
       d.setAttribute("data-theme", t);
       d.className += " js";
+      // Persiana de entrada: una vez por sesión y nunca con movimiento reducido.
+      // Red de seguridad: si main.js no la sube, se retira sola a los 3 s.
+      var entrada = false;
+      try { entrada = !sessionStorage.getItem("remm-entrada") && !matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      if (entrada) {
+        d.className += " con-entrada";
+        setTimeout(function () { d.classList.remove("con-entrada"); }, 3000);
+      }
     })();
   </script>
 
-  <link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2?v=20261216" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261216" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261216">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2?v=20261217" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261217" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261217">
 
-  <script defer src="lib/gsap.min.js?v=20261216"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261216"></script>
-  <script defer src="lib/manifest.js?v=20261216"></script>
-  <script defer src="lib/textos.js?v=20261216"></script>
-  <script defer src="lib/onnex.js?v=20261216"></script>
-  <script defer src="main.js?v=20261216"></script>
+  <script defer src="lib/gsap.min.js?v=20261217"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261217"></script>
+  <script defer src="lib/manifest.js?v=20261217"></script>
+  <script defer src="lib/textos.js?v=20261217"></script>
+  <script defer src="lib/onnex.js?v=20261217"></script>
+  <script defer src="main.js?v=20261217"></script>
 </head>
 <body>
   <a class="salto" href="#contenido" data-t="nav.salto">Saltar al contenido</a>
 
-  <!-- Letras de REMM: contornos de Cormorant Garamond 700 (tools/remm-svg.py) -->
+  <!-- Persiana de entrada (solo la primera visita de la sesión). Decorativa: el contenido ya está debajo. -->
+  <div class="entrada" data-entrada aria-hidden="true">
+    <div class="entrada__chapa">
+      <svg class="entrada__remm" viewBox="0 0 1843 688" focusable="false">
+        <g class="entrada__pintura"><use href="#remm-l0"/><use href="#remm-l1"/><use href="#remm-l2"/><use href="#remm-l3"/></g>
+      </svg>
+    </div>
+    <div class="entrada__barra"><span></span><span></span></div>
+  </div>
+
+  <!-- Letras de REMM: contornos de Big Shoulders Display 900 con esquinas redondeadas (tools/remm-svg.py) -->
   <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
-      <path id="remm-l0" d="M522 658Q507 658 473.5 620.5Q440 583 393 512Q349 446 295 356Q284 357 272 357H244Q229 357 217 356V577Q217 606 222 621Q227 636 242 641Q257 646 288 646Q290 646 290 652Q290 658 288 658Q262 658 230 657Q198 656 160 656Q124 656 91.5 657Q59 658 33 658Q30 658 30 652Q30 646 33 646Q64 646 79 641Q94 636 99.5 621Q105 606 105 577V114Q105 85 100 70.5Q95 56 80 50.5Q65 45 34 45Q32 45 32 39Q32 33 34 33Q60 33 92 34.5Q124 36 160 36Q193 36 232.5 33Q272 30 307 30Q399 30 448.5 63.5Q498 97 498 157Q498 216 465 261Q435 304 388 328Q462 439 516 508Q572 581 616 613.5Q660 646 700 646Q702 646 702 652Q702 658 700 658ZM384 195Q384 136 372 105Q360 74 339 62.5Q318 51 291 51Q251 51 234 66Q217 81 217 116V328Q231 330 247 331Q263 332 275 332Q334 332 359 299.5Q384 267 384 195Z"/>
-      <path id="remm-l1" d="M1193 658H751Q748 658 748 652Q748 646 751 646Q782 646 797 641Q812 636 817 621Q822 606 822 577V114Q822 85 817 70.5Q812 56 797 50.5Q782 45 751 45Q748 45 748 39Q748 33 751 33H1175Q1185 33 1185 42L1187 175Q1187 177 1182 178Q1177 179 1175 176Q1159 117 1121 89.5Q1083 62 1021 62H991Q971 62 958 67.5Q945 73 939 85Q933 97 933 115V319H1016Q1075 319 1105.5 298.5Q1136 278 1136 243Q1136 240 1141.5 240Q1147 240 1147 243Q1147 276 1146.5 294.5Q1146 313 1146 333Q1146 358 1147.5 382Q1149 406 1149 435Q1149 437 1143 437Q1137 437 1137 435Q1137 394 1106 370.5Q1075 347 1015 347H933V573Q933 592 938 605Q943 618 953 624Q963 630 979 630H1012Q1090 630 1137 598Q1184 566 1206 499Q1207 496 1212.5 497.5Q1218 499 1218 501Q1214 530 1211 569.5Q1208 609 1208 643Q1208 658 1193 658Z"/>
-      <path id="remm-l2" d="M1351 531 1360 117 1359 116Q1321 45 1268 45Q1265 45 1265 39Q1265 33 1268 33Q1289 33 1312 34Q1335 35 1351 35Q1377 35 1396.5 34Q1416 33 1427 33Q1441 33 1448.5 43Q1456 53 1473 85L1691 494L1881 58Q1887 44 1893.5 38.5Q1900 33 1911 33Q1921 33 1932 34Q1943 35 1958 35Q1990 35 2012.5 34Q2035 33 2057 33Q2060 33 2060 39Q2060 45 2057 45Q2011 45 1989.5 64Q1968 83 1970 123L1994 577Q1996 606 2001.5 621Q2007 636 2022 641Q2037 646 2067 646Q2069 646 2069 652Q2069 658 2067 658Q2041 658 2008 657Q1975 656 1939 656Q1902 656 1870 657Q1838 658 1812 658Q1809 658 1809 652Q1809 646 1812 646Q1859 646 1872.5 633Q1886 620 1883 577L1862 168L1656 651Q1655 655 1648.5 655Q1642 655 1640 651L1387 170L1379 531Q1378 584 1400.5 615Q1423 646 1464 646Q1467 646 1467 652Q1467 658 1464 658Q1442 658 1419 657Q1396 656 1367 656Q1335 656 1309 657Q1283 658 1261 658Q1258 658 1258 652Q1258 646 1261 646Q1302 646 1326 615Q1350 584 1351 531Z"/>
-      <path id="remm-l3" d="M2186 531 2195 117 2194 116Q2156 45 2103 45Q2100 45 2100 39Q2100 33 2103 33Q2124 33 2147 34Q2170 35 2186 35Q2212 35 2231.5 34Q2251 33 2262 33Q2276 33 2283.5 43Q2291 53 2308 85L2526 494L2716 58Q2722 44 2728.5 38.5Q2735 33 2746 33Q2756 33 2767 34Q2778 35 2793 35Q2825 35 2847.5 34Q2870 33 2892 33Q2895 33 2895 39Q2895 45 2892 45Q2846 45 2824.5 64Q2803 83 2805 123L2829 577Q2831 606 2836.5 621Q2842 636 2857 641Q2872 646 2902 646Q2904 646 2904 652Q2904 658 2902 658Q2876 658 2843 657Q2810 656 2774 656Q2737 656 2705 657Q2673 658 2647 658Q2644 658 2644 652Q2644 646 2647 646Q2694 646 2707.5 633Q2721 620 2718 577L2697 168L2491 651Q2490 655 2483.5 655Q2477 655 2475 651L2222 170L2214 531Q2213 584 2235.5 615Q2258 646 2299 646Q2302 646 2302 652Q2302 658 2299 658Q2277 658 2254 657Q2231 656 2202 656Q2170 656 2144 657Q2118 658 2096 658Q2093 658 2093 652Q2093 646 2096 646Q2137 646 2161 615Q2185 584 2186 531Z"/>
+      <path id="remm-l0" d="M30 37 L30.5 34.3 L32.1 32.1 L34.3 30.5 L37 30 L181.4 30 L198.4 30.4 L214.9 31.4 L229.7 33.2 L243.8 35.6 L257 38.8 L269.7 42.9 L280.9 47.5 L290.6 52.6 L299.9 58.6 L308.2 65.3 L315.7 72.8 L322.8 81.9 L328.8 91.3 L334 101.7 L338.4 112.4 L342.3 125.1 L345.4 138.3 L347.7 151.9 L349.3 167 L350.9 203.7 L351.3 247.9 L350.3 293 L349.1 312.5 L348.1 322.1 L345.2 339.5 L343.3 347.7 L338.9 362.6 L333.3 376.4 L326.4 388.8 L318.2 400 L308.6 410 L297.6 418.8 L285.1 426.4 L356 648.9 L356.3 651.6 L355.8 653.6 L354.8 655.4 L352.7 657.2 L349.3 658 L239.4 658 L236.7 657.5 L233.9 655.4 L232.7 652.9 L174.3 446 L147.8 446.1 L147.8 651 L147.4 653 L146.6 654.9 L144 657.2 L140.8 658 L37 658 L35 657.7 L33.1 656.8 L30.8 654.3 L30 651ZM147.8 342.4 L186.4 342.3 L195.4 341.4 L199.5 340.6 L206.7 338.4 L213.4 335.1 L218.7 331.1 L221.3 328.6 L225.2 323.5 L227.1 320.4 L229.7 314.3 L230.8 310.6 L232.2 303.1 L233 291.5 L233.9 267.4 L234.3 242.2 L233.7 200.5 L232.5 176.8 L231.6 169 L229.8 161.8 L227.1 155.4 L223.5 149.8 L221.1 147 L216 142.6 L210.3 139.2 L206.7 137.6 L199.5 135.4 L195.1 134.6 L186.2 133.7 L147.8 133.6Z"/>
+      <path id="remm-l1" d="M411.9 658 L409.2 657.5 L407 655.9 L405.4 653.7 L404.9 651 L404.9 37 L405.4 34.3 L406.5 32.6 L408 31.2 L409.9 30.3 L411.9 30 L669.5 30 L672.2 30.5 L674 31.6 L675.3 33.1 L676.2 35 L676.5 37 L676.5 126.6 L675.7 129.9 L673.4 132.4 L671.6 133.3 L669.5 133.6 L522.7 133.6 L522.7 286.7 L661.7 286.7 L663.7 287 L665.6 287.9 L667.8 290.4 L668.7 293.7 L668.7 383.3 L668.1 386 L666.6 388.3 L664.4 389.8 L661.7 390.3 L522.7 390.3 L522.7 554.2 L669.5 554.4 L671.6 554.7 L673.4 555.6 L675.7 558.1 L676.5 561.4 L676.5 651 L676 653.7 L674.9 655.4 L673.4 656.8 L671.6 657.7 L669.5 658Z"/>
+      <path id="remm-l2" d="M729.5 658 L726.8 657.5 L724.6 655.9 L723.1 653.7 L722.5 651 L722.5 37 L722.8 35 L724.1 32.6 L726.8 30.5 L729.5 30 L906.1 30 L908.1 30.3 L909.9 31.1 L912.2 33.6 L912.9 35.5 L963.5 267.9 L973.7 554.4 L994 554.4 L1003.6 267.9 L1055.4 34.2 L1056.4 32.5 L1057.9 31.1 L1059.8 30.3 L1061.8 30 L1237.6 30 L1239.6 30.3 L1242 31.6 L1244 34.3 L1244.6 37 L1244.6 651 L1244.2 653 L1243 655.4 L1240.2 657.5 L1237.6 658 L1133.8 658 L1131.8 657.7 L1129.4 656.4 L1128 654.9 L1126.9 652.4 L1126.8 464.7 L1149.6 133.6 L1128.4 133.6 L1095.4 472.7 L1047.9 653.5 L1046.9 655.3 L1045.3 656.8 L1043.4 657.7 L1041.3 658 L925.8 658 L923.7 657.7 L921.8 656.7 L919.8 654.7 L919 652.8 L872.5 472.7 L838.7 133.6 L818.5 133.6 L840.3 464.7 L840.1 652.4 L839.1 654.9 L837.7 656.4 L836 657.5 L834 658Z"/>
+      <path id="remm-l3" d="M1297.6 658 L1294.9 657.5 L1292.6 655.9 L1291.1 653.7 L1290.6 651 L1290.6 37 L1290.9 35 L1292.1 32.6 L1294.9 30.5 L1297.6 30 L1474.1 30 L1476.1 30.3 L1477.9 31.1 L1480.2 33.6 L1480.9 35.5 L1531.5 267.9 L1541.8 554.4 L1562 554.4 L1571.6 267.9 L1623.4 34.2 L1624.4 32.5 L1626 31.1 L1627.8 30.3 L1629.8 30 L1805.6 30 L1807.6 30.3 L1810 31.6 L1812 34.3 L1812.6 37 L1812.6 651 L1812.3 653 L1811 655.4 L1808.3 657.5 L1805.6 658 L1701.8 658 L1699.8 657.7 L1697.4 656.4 L1696 654.9 L1695 652.4 L1694.8 464.7 L1717.6 133.6 L1696.4 133.6 L1663.4 472.7 L1615.9 653.5 L1614.9 655.3 L1613.3 656.8 L1611.4 657.7 L1609.4 658 L1493.8 658 L1491.7 657.7 L1489.8 656.7 L1487.8 654.7 L1487 652.8 L1440.5 472.7 L1406.7 133.6 L1386.5 133.6 L1408.3 464.7 L1408.2 652.4 L1407.1 654.9 L1405.7 656.4 L1404 657.5 L1402 658Z"/>
     </defs>
   </svg>
 
@@ -49,7 +67,7 @@
   <header class="cabecera" data-cabecera>
     <div class="cabecera__fila">
       <a class="logo" href="#inicio" aria-label="Talleres Remm, inicio" data-t-attr="aria-label:nav.logo" data-logo>
-        <svg class="logo__svg" viewBox="0 0 2934 688" aria-hidden="true" focusable="false">
+        <svg class="logo__svg" viewBox="0 0 1843 688" aria-hidden="true" focusable="false">
           <g class="logo__canto">
             <use href="#remm-l0" transform="translate(9 16)"/><use href="#remm-l1" transform="translate(9 16)"/><use href="#remm-l2" transform="translate(9 16)"/><use href="#remm-l3" transform="translate(9 16)"/>
             <use href="#remm-l0" transform="translate(5 9)"/><use href="#remm-l1" transform="translate(5 9)"/><use href="#remm-l2" transform="translate(5 9)"/><use href="#remm-l3" transform="translate(5 9)"/>
@@ -106,12 +124,12 @@
       <div class="remm-hueco" data-remm-hueco aria-hidden="true">
         <div class="remm" data-remm>
           <div class="remm__sombras">
-            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="0" focusable="false"><use href="#remm-l0"/></svg>
-            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="1" focusable="false"><use href="#remm-l1"/></svg>
-            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="2" focusable="false"><use href="#remm-l2"/></svg>
-            <svg class="remm__sombra" viewBox="0 0 2934 688" data-sombra="3" focusable="false"><use href="#remm-l3"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 1843 688" data-sombra="0" focusable="false"><use href="#remm-l0"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 1843 688" data-sombra="1" focusable="false"><use href="#remm-l1"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 1843 688" data-sombra="2" focusable="false"><use href="#remm-l2"/></svg>
+            <svg class="remm__sombra" viewBox="0 0 1843 688" data-sombra="3" focusable="false"><use href="#remm-l3"/></svg>
           </div>
-          <svg class="remm__letras" viewBox="0 0 2934 688" focusable="false" data-remm-svg>
+          <svg class="remm__letras" viewBox="0 0 1843 688" focusable="false" data-remm-svg>
             <defs>
               <linearGradient id="canto-0" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
               <linearGradient id="canto-1" data-canto x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-luz"/><stop offset="1" class="stop-canto"/></linearGradient>
@@ -121,7 +139,7 @@
               <linearGradient id="brillo-1" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
               <linearGradient id="brillo-2" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
               <linearGradient id="brillo-3" data-brillo x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-brillo"/><stop offset=".42" class="stop-nada"/></linearGradient>
-              <radialGradient id="foco" data-foco gradientUnits="userSpaceOnUse" cx="1467" cy="-200" r="900"><stop offset="0" class="stop-foco"/><stop offset="1" class="stop-nada"/></radialGradient>
+              <radialGradient id="foco" data-foco gradientUnits="userSpaceOnUse" cx="921" cy="-200" r="700"><stop offset="0" class="stop-foco"/><stop offset="1" class="stop-nada"/></radialGradient>
             </defs>
             <g class="remm__letra" data-letra="0">
               <g class="remm__canto" fill="url(#canto-0)" stroke="url(#canto-0)"><use href="#remm-l0" style="--k:12"/><use href="#remm-l0" style="--k:11"/><use href="#remm-l0" style="--k:10"/><use href="#remm-l0" style="--k:9"/><use href="#remm-l0" style="--k:8"/><use href="#remm-l0" style="--k:7"/><use href="#remm-l0" style="--k:6"/><use href="#remm-l0" style="--k:5"/><use href="#remm-l0" style="--k:4"/><use href="#remm-l0" style="--k:3"/><use href="#remm-l0" style="--k:2"/><use href="#remm-l0" style="--k:1"/></g>
@@ -310,7 +328,7 @@
     </section>
 
     <!-- ============ PEDIR CITA ============ -->
-    <section class="cita" id="cita" aria-labelledby="cita-titulo" data-tras-persiana>
+    <section class="cita zocalo" id="cita" aria-labelledby="cita-titulo" data-tras-persiana>
       <div class="cita__fondo foto-revela" aria-hidden="true">
         <picture>
           <source type="image/avif" srcset="assets/img/remm-soldadura-768.avif 768w, assets/img/remm-soldadura-1376.avif 1376w" sizes="100vw">
@@ -463,7 +481,7 @@
     </section>
 
     <!-- ============ EL TALLER ============ -->
-    <section class="taller" id="taller" aria-labelledby="taller-titulo">
+    <section class="taller zocalo" id="taller" aria-labelledby="taller-titulo">
       <div class="taller__texto">
         <h2 class="titulo" id="taller-titulo" data-lineas data-t="taller.titulo">El taller</h2>
         <p data-t="taller.p1">Un taller de barrio en la avenida de Sant Salvador, en Badalona. Abrimos de lunes a sábado y te atendemos en persona.</p>
@@ -581,7 +599,7 @@
   </main>
 
   <!-- ============ PIE ============ -->
-  <footer class="pie">
+  <footer class="pie zocalo">
     <div class="pie__fila">
       <div class="pie__marca">
         <p class="pie__nombre">Talleres Remm</p>
