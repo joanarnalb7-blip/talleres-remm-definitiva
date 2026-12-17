@@ -1279,6 +1279,10 @@
     function paso() { return items[0].getBoundingClientRect().width + 16; }
     function mover(dir) { pista.scrollBy({ left: dir * paso(), behavior: reducido ? "auto" : "smooth" }); }
     function estado() {
+      // si todas las fotos caben, no hay nada que deslizar: fuera flechas y foco de la pista
+      var cabe = pista.scrollWidth <= pista.clientWidth + 4;
+      gal.classList.toggle("galeria--cabe", cabe);
+      if (cabe) pista.removeAttribute("tabindex"); else pista.setAttribute("tabindex", "0");
       atras.disabled = pista.scrollLeft < 4;
       sig.disabled = pista.scrollLeft > pista.scrollWidth - pista.clientWidth - 4;
     }
@@ -1289,6 +1293,8 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); mover(-1); }
     });
     pista.addEventListener("scroll", estado, { passive: true });
+    addEventListener("resize", estado);
+    estado();
     // arrastre con ratón (el táctil usa el desplazamiento nativo)
     var x0 = 0, s0 = 0, arrastra = false, movido = false;
     pista.addEventListener("pointerdown", function (e) {
