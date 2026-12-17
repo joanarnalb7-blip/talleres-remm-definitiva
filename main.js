@@ -1398,6 +1398,51 @@
   /* -------------------------------------------------------------
      Arranque
      ------------------------------------------------------------- */
+
+  /* ---------- Scroll suave con GSAP (solo rueda del ratón en ordenador) ----------
+     No sustituye el scroll del navegador: solo suaviza los golpes de rueda llevando
+     window.scrollY con un tween corto. Teclado, barra, anclas y táctil siguen siendo nativos,
+     y ScrollTrigger lee el scroll real, así que el viaje del REMM no cambia. */
+  function initSuave() {
+    if (!window.gsap || reducido || !punteroFino) return;
+    var est = { y: scrollY }, puesto = scrollY, activo = false;
+    var tw = null;
+    function maximo() { return document.documentElement.scrollHeight - innerHeight; }
+    function ir(y) {
+      if (tw) tw.kill();
+      activo = true;
+      tw = gsap.to(est, {
+        y: y, duration: 0.75, ease: "power3.out", overwrite: true,
+        onUpdate: function () { puesto = Math.round(est.y); window.scrollTo({ top: puesto, behavior: "instant" }); },
+        onComplete: function () { activo = false; }
+      });
+    }
+    // ¿la rueda cae sobre algo que se desplaza por sí mismo? (menú, visor, listas con scroll propio)
+    function desplazable(el, dy) {
+      for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        var cs = getComputedStyle(el);
+        if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+          if ((dy < 0 && el.scrollTop > 0) || (dy > 0 && el.scrollTop < el.scrollHeight - el.clientHeight - 1)) return true;
+        }
+      }
+      return false;
+    }
+    addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;                     // zoom con pellizco / Ctrl
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;            // gesto horizontal (galería)
+      if (getComputedStyle(document.documentElement).overflowY === "hidden" || getComputedStyle(document.body).overflowY === "hidden") return;
+      if (desplazable(e.target, e.deltaY)) return;
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      e.preventDefault();
+      if (!activo) est.y = scrollY;
+      var base = activo && tw ? tw.vars.y : scrollY;
+      ir(Math.max(0, Math.min(maximo(), base + d)));
+    }, { passive: false });
+    // si el scroll cambia por otra vía (teclado, barra, anclas), se cede el control
+    addEventListener("scroll", function () {
+      if (activo && Math.abs(scrollY - puesto) > 3) { if (tw) tw.kill(); activo = false; }
+    }, { passive: true });
+  }
   function arrancar() {
     safe(initEntrada, "entrada");
     safe(initInterruptor, "interruptor");
@@ -1418,6 +1463,7 @@
     safe(initMapa, "mapa");
     safe(initVisor, "visor");
     safe(initPersianas, "persianas");
+    safe(initSuave, "suave");
     html.classList.add("is-ready");
   }
 
