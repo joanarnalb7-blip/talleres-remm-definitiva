@@ -29,16 +29,16 @@
     })();
   </script>
 
-  <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2?v=20261218b" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261218b" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261218b">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2?v=20261218c" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-var.woff2?v=20261218c" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261218c">
 
-  <script defer src="lib/gsap.min.js?v=20261218b"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261218b"></script>
-  <script defer src="lib/manifest.js?v=20261218b"></script>
-  <script defer src="lib/textos.js?v=20261218b"></script>
-  <script defer src="lib/onnex.js?v=20261218b"></script>
-  <script defer src="main.js?v=20261218b"></script>
+  <script defer src="lib/gsap.min.js?v=20261218c"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261218c"></script>
+  <script defer src="lib/manifest.js?v=20261218c"></script>
+  <script defer src="lib/textos.js?v=20261218c"></script>
+  <script defer src="lib/onnex.js?v=20261218c"></script>
+  <script defer src="main.js?v=20261218c"></script>
 </head>
 <body>
   <a class="salto" href="#contenido" data-t="nav.salto">Saltar al contenido</a>
@@ -122,11 +122,11 @@
       <h1 class="sr-only" id="hero-titulo" data-t="hero.h1">Talleres Remm, taller mecánico en Badalona</h1>
 
       <div class="remm-hueco" data-remm-hueco aria-hidden="true">
-        <!-- Coche de fondo: una capa por movimiento (salida al bajar, entrada, ratón, suspensión).
+        <!-- Coche de fondo: una capa por movimiento (scroll: marcha atrás al bajar; entrada; ratón; suspensión).
              Estado normal: visible y quieto; si fallan las animaciones o el JS, queda la foto fija. -->
         <div class="coche" data-coche>
-          <span class="coche__sombra"></span>
-          <div class="coche__salida">
+          <div class="coche__salida" data-coche-salida>
+            <span class="coche__sombra"></span>
             <div class="coche__entrada">
               <div class="coche__raton" data-coche-raton>
                 <div class="coche__suspension">

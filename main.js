@@ -180,6 +180,7 @@
     var hueco = $("[data-remm-hueco]");
     var cuerpo = hero ? $(".hero__cuerpo", hero) : null;
     var servicios = $("#servicios");
+    var coche = $("[data-coche]"), cocheSalida = $("[data-coche-salida]"), faroHaz = $("[data-faro]");
     if (!cabecera) return;
     cabecera.classList.add("lista");
 
@@ -199,6 +200,16 @@
       ver();
       addEventListener("scroll", ver, { passive: true });
       addEventListener("resize", ver);
+      // el coche solo se funde al bajar (sin moverse)
+      if (cocheSalida) {
+        var fundir = function () {
+          var k = Math.min(1, Math.max(0, scrollY / (innerHeight * .45)));
+          cocheSalida.style.opacity = (1 - k).toFixed(3);
+          if (faroHaz) faroHaz.style.visibility = k >= 1 ? "hidden" : "";
+        };
+        fundir();
+        addEventListener("scroll", fundir, { passive: true });
+      }
     }
 
     gsap.registerPlugin(ScrollTrigger);
@@ -293,19 +304,67 @@
       // La persiana del hero sube y deja ver la foto del elevador por debajo
       tl.fromTo(persiana, { k: 0 }, { k: 1, duration: 1 - T.persiana, ease: "sine.inOut", onUpdate: function () { pintarPersiana(persiana.k); } }, T.persiana);
 
+      // Coche: sale del taller marcha atrás por la derecha (capa propia: [data-coche-salida]).
+      // Se pinta en alCambiar() a partir del progreso del viaje (mismo scrub que REMM): así es
+      // siempre reversible y exacto al recalcular. Nunca va hacia la izquierda ni pasa por
+      // delante de REMM; la imagen está 40 px más allá del borde y la caja recorta.
+      var fuera = 0;
+      function medirCoche() { fuera = coche ? coche.offsetWidth * .96 + 40 : 0; }
+      medirCoche();
+      addEventListener("resize", medirCoche);
+
       // Encaje: REMM y el logo coinciden píxel a píxel; fundido corto entre los dos
       tl.fromTo(remm, { autoAlpha: 1 }, { autoAlpha: 0, duration: .06, immediateRender: false }, T.llega + .01);
       tl.fromTo(logo, { "--logo-o": 0 }, { "--logo-o": 1, duration: .06, immediateRender: false }, T.llega + .01);
       tl.to({}, { duration: 1 - (T.llega + .07) });   // relleno hasta el 100 %
 
+      function tramo01(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
+      function senoIO(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+      function senoIn(t) { return 1 - Math.cos(t * Math.PI / 2); }
+      function senoOut(t) { return Math.sin(t * Math.PI / 2); }
+      function pintarCoche(p) {
+        if (!coche || !cocheSalida) return;
+        var x, y = 0, giro = 0, op, ref, amp = 0, faro = 0, haz = .6;
+        if (escritorio) {
+          faro = senoIO(tramo01(p, 0, .15));                      // 0-15 %: el faro se enciende
+          ref = amp = 1 - senoOut(tramo01(p, 0, .15));            // reflejo y suspensión se apagan
+          var arranca = senoIO(tramo01(p, .15, .30));             // 15-30 %: el morro baja
+          giro = -.5 * arranca; y = arranca;
+          var t = tramo01(p, .30, .85); x = fuera * t * t;        // 30-85 %: despacio y luego más rápido
+          op = 1 - senoIn(tramo01(p, .60, .90));                  // 60-90 %: se desvanece
+          // el haz roza REMM un instante al arrancar y se apaga el último
+          haz = .6 + .4 * senoOut(tramo01(p, .30, .40)) - .4 * senoIO(tramo01(p, .40, .55));
+          haz *= 1 - senoIn(tramo01(p, .80, .94));
+        } else {
+          ref = 1 - tramo01(p, 0, .1);
+          x = 56 * Math.pow(tramo01(p, .05, .5), 1.5);            // móvil: corto a la derecha
+          op = 1 - senoIn(tramo01(p, .12, .47));
+          amp = 1;
+        }
+        if (p < .0005) p = 0;
+        cocheSalida.style.transform = p > 0 ? "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + giro.toFixed(3) + "deg)" : "";
+        cocheSalida.style.opacity = p > 0 ? op.toFixed(3) : "";
+        coche.style.setProperty("--ref", ref.toFixed(3));
+        coche.style.setProperty("--amp", (escritorio ? amp : 1).toFixed(3));
+        hero.style.setProperty("--faro-s", faro.toFixed(3));
+        if (faroHaz) {
+          faroHaz.style.setProperty("--haz", haz.toFixed(3));
+          faroHaz.style.transform = escritorio && x ? "translate3d(" + x.toFixed(2) + "px,0,0)" : "";
+        }
+        // reflejo y suspensión: en marcha arriba del todo; quietos (ya apagados) durante el recorrido
+        coche.classList.toggle("coche--quieto", p > (escritorio ? .16 : .11));
+      }
+
       var anterior = -1;
       function alCambiar(p, deGolpe) {
+        if (deGolpe) medirCoche();   // al recalcular (fuentes, tamaño) se vuelve a medir el coche
         Viaje.p = p;
         Viaje.activo = p > 0 && p < 1;
         // la lámpara baja en el primer tramo (escritorio); luego la luz se queda quieta
         if (escritorio && p <= T.junta + .02) Luz.viaje(Math.min(p / T.junta, 1));
         if (p === 0 && anterior !== 0) Luz.despertar();
         cabecera.classList.toggle("solida", p >= .97);
+        pintarCoche(p);
         anterior = p;
       }
 
@@ -323,6 +382,11 @@
 
       return function () {
         removeEventListener("hashchange", colocar);
+        removeEventListener("resize", medirCoche);
+        if (coche) { coche.classList.remove("coche--quieto"); coche.style.removeProperty("--amp"); coche.style.removeProperty("--ref"); }
+        if (cocheSalida) { cocheSalida.style.transform = ""; cocheSalida.style.opacity = ""; }
+        if (faroHaz) { faroHaz.style.transform = ""; faroHaz.style.removeProperty("--haz"); }
+        hero.style.removeProperty("--faro-s");
         pintarPersiana(0);
         hero.style.removeProperty("--corte");
       };
